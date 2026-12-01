@@ -63,6 +63,5 @@ app.UseHttpsRedirection();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapStaticAssets();
-app.MapControllerRoute("default", "{controller=Account}/{action=Register}/{id?}").WithStaticAssets();
+app.MapControllerRoute("default", "{controller=Account}/{action=Register}/{id?}");
 app.Run();

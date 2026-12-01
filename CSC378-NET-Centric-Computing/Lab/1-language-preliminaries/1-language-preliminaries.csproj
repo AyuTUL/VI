@@ -6,7 +6,7 @@
     <RootNamespace>_1_language_preliminaries</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <StartupObject>_10_AsynchronousProgramming</StartupObject>
+    <StartupObject>_06_Polymorphism</StartupObject>
   </PropertyGroup>
 
 </Project>

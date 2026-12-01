@@ -18,12 +18,9 @@ app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapStaticAssets();
-
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Registration}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Registration}/{action=Index}/{id?}");
 
 
 app.Run();
