@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "symbol_table.h"
+#include "symbol-table.h"
 #define H 37
 typedef struct S { char name[64], type[16]; struct S*next; } S;
 static S*tab[H];

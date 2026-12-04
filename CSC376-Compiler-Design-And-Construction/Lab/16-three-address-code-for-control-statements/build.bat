@@ -5,18 +5,18 @@ set "STATUS=0"
 set "BISON_DIR=D:\Ayu\CSIT\Flex Windows\Bison"
 set "GCC=D:\Ayu\CSIT\MSYS2\mingw64\bin\gcc.exe"
 
-set "NAME=syntax-tree-for-arithmetric-expressions"
+set "NAME=three-address-code-for-control-statements"
 
 cd /d "%~dp0"
 subst X: "%BISON_DIR%\.." >nul
 
-X:\Bison\bin\bison.exe -d -o "%NAME%.tab.c" "%NAME%.y"
+X:\Bison\bin\bison.exe -d -o "%NAME%.tab.c" "%NAME%.y" <NUL
 if errorlevel 1 goto error
 
-X:\Lex\bin\flex.exe "%NAME%.l"
+X:\Lex\bin\flex.exe "%NAME%.l" <NUL
 if errorlevel 1 goto error
 
-"%GCC%" -std=c99 "%NAME%.tab.c" lex.yy.c -o "%NAME%.exe"
+"%GCC%" -std=c99 -D_POSIX_C_SOURCE=200809L "%NAME%.tab.c" lex.yy.c -o "%NAME%.exe" <NUL
 if errorlevel 1 goto error
 
 echo Compilation successful: %NAME%.exe

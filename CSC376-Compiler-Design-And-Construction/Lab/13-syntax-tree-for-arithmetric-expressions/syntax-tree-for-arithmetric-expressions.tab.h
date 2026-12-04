@@ -50,8 +50,7 @@ struct Node;
    /* Put the tokens into the symbol table, so that GDB and other debuggers
       know about them.  */
    enum yytokentype {
-     VALUE = 258,
-     END_LINE = 259
+     VALUE = 258
    };
 #endif
 
@@ -62,12 +61,12 @@ typedef union YYSTYPE
 {
 
 /* Line 1676 of yacc.c  */
-#line 66 "syntax-tree-for-arithmetric-expressions.y"
+#line 100 "syntax-tree-for-arithmetric-expressions.y"
  char *str; struct Node *node; 
 
 
 /* Line 1676 of yacc.c  */
-#line 71 "syntax-tree-for-arithmetric-expressions.tab.h"
+#line 70 "syntax-tree-for-arithmetric-expressions.tab.h"
 } YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */

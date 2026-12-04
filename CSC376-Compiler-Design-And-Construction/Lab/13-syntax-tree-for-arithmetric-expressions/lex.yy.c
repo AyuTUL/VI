@@ -285,11 +285,11 @@ static void yy_fatal_error YY_PROTO(( yyconst char msg[] ));
 	*yy_cp = '\0'; \
 	yy_c_buf_p = yy_cp;
 
-#define YY_NUM_RULES 6
-#define YY_END_OF_BUFFER 7
+#define YY_NUM_RULES 5
+#define YY_END_OF_BUFFER 6
 static yyconst short int yy_accept[15] =
     {   0,
-        0,    0,    7,    5,    3,    4,    1,    2,    3,    0,
+        0,    0,    6,    4,    3,    3,    1,    2,    3,    0,
         1,    2,    1,    0
     } ;
 
@@ -327,18 +327,18 @@ static yyconst int yy_ec[256] =
 
 static yyconst int yy_meta[7] =
     {   0,
-        1,    2,    1,    1,    3,    4
+        1,    2,    2,    1,    3,    4
     } ;
 
 static yyconst short int yy_base[18] =
     {   0,
-        0,    0,   13,   14,    0,   14,    3,    0,    0,    0,
+        0,    0,   13,   14,    0,    0,    3,    0,    0,    0,
         0,    0,    0,   14,   10,    6,    8
     } ;
 
 static yyconst short int yy_def[18] =
     {   0,
-       14,    1,   14,   14,   15,   14,   14,   16,   15,   17,
+       14,    1,   14,   14,   15,   15,   14,   16,   15,   17,
         7,   16,   17,    0,   14,   14,   14
     } ;
 
@@ -365,17 +365,23 @@ static char *yy_last_accepting_cpos;
 #define YY_MORE_ADJ 0
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
-#line 1 "syntax-tree-for-arithmetric-expressions-old.l"
+#line 1 "syntax-tree-for-arithmetric-expressions.l"
 #define INITIAL 0
-#line 3 "syntax-tree-for-arithmetric-expressions-old.l"
-#include "syntax-tree-for-arithmetric-expressions-old.tab.h"
+/* Sample Input :
+a+b*(c-2)
+*/
+#line 7 "syntax-tree-for-arithmetric-expressions.l"
+#include "syntax-tree-for-arithmetric-expressions.tab.h"
+#include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 static char *copy_text(const char *text) {
     size_t size = strlen(text) + 1;
-    return memcpy(malloc(size), text, size);
+    char *copy = malloc(size);
+    if (copy) memcpy(copy, text, size);
+    return copy;
 }
-#line 379 "lex.yy.c"
+#line 385 "lex.yy.c"
 
 /* Macros after this point can all be overridden by user definitions in
  * section 1.
@@ -526,9 +532,9 @@ YY_DECL
 	register char *yy_cp, *yy_bp;
 	register int yy_act;
 
-#line 11 "syntax-tree-for-arithmetric-expressions-old.l"
+#line 18 "syntax-tree-for-arithmetric-expressions.l"
 
-#line 532 "lex.yy.c"
+#line 538 "lex.yy.c"
 
 	if ( yy_init )
 		{
@@ -613,35 +619,30 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 12 "syntax-tree-for-arithmetric-expressions-old.l"
-{ yylval.str = copy_text(yytext); return VALUE; }
+#line 19 "syntax-tree-for-arithmetric-expressions.l"
+{ yylval.str = copy_text(yytext); if (!yylval.str) { fputs("Out of memory.\n", stderr); exit(1); } return VALUE; }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 13 "syntax-tree-for-arithmetric-expressions-old.l"
-{ yylval.str = copy_text(yytext); return VALUE; }
+#line 20 "syntax-tree-for-arithmetric-expressions.l"
+{ yylval.str = copy_text(yytext); if (!yylval.str) { fputs("Out of memory.\n", stderr); exit(1); } return VALUE; }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 14 "syntax-tree-for-arithmetric-expressions-old.l"
+#line 21 "syntax-tree-for-arithmetric-expressions.l"
 ;
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 15 "syntax-tree-for-arithmetric-expressions-old.l"
-{ return END_LINE; }
+#line 22 "syntax-tree-for-arithmetric-expressions.l"
+{ return yytext[0]; }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 16 "syntax-tree-for-arithmetric-expressions-old.l"
-{ return yytext[0]; }
-	YY_BREAK
-case 6:
-YY_RULE_SETUP
-#line 17 "syntax-tree-for-arithmetric-expressions-old.l"
+#line 23 "syntax-tree-for-arithmetric-expressions.l"
 ECHO;
 	YY_BREAK
-#line 645 "lex.yy.c"
+#line 646 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1527,5 +1528,5 @@ int main()
 	return 0;
 	}
 #endif
-#line 17 "syntax-tree-for-arithmetric-expressions-old.l"
+#line 23 "syntax-tree-for-arithmetric-expressions.l"
 

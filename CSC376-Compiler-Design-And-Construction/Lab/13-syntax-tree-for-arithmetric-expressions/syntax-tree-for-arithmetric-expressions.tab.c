@@ -74,66 +74,100 @@
 #include <stdlib.h>
 #include <string.h>
 typedef struct Node Node;
-struct Node { char label[32]; struct Node *left,*right; };
+struct Node { char label[32]; struct Node *left,*right; int a,b,d,h; };
 Node *root;
 int yylex(void); void yyerror(const char *s);
-Node *mk(const char *lab, Node *l, Node *r){ Node*n=malloc(sizeof(*n)); snprintf(n->label,sizeof(n->label),"%s",lab); n->left=l;n->right=r;return n; }
-
-#define MAX_NODES 128
-#define MAX_ROWS  64
-#define MAX_WIDTH 2048
-typedef struct { Node *node; int x, depth; } Placed;
-static Placed placed[MAX_NODES];
-static int node_count, next_x, max_depth;
-
-static int place(Node *n, int depth) {
-    int left, right, x;
-    if (!n) return -1;
-    if (depth > max_depth) max_depth = depth;
-    left = place(n->left, depth + 1);
-    right = place(n->right, depth + 1);
-    if (left >= 0 && right >= 0) x = (left + right) / 2;
-    else if (left >= 0) x = left;
-    else if (right >= 0) x = right;
-    else {
-        x = next_x;
-        next_x += (int)strlen(n->label) + 4;
-    }
-    placed[node_count++] = (Placed){ n, x, depth };
-    return x;
+typedef struct yy_buffer_state *YY_BUFFER_STATE;
+YY_BUFFER_STATE yy_scan_string(const char *text);
+void yy_delete_buffer(YY_BUFFER_STATE buffer);
+Node *mk(const char *lab, Node *l, Node *r){
+    Node *n = malloc(sizeof(*n));
+    if (!n) { fputs("Out of memory.\n", stderr); exit(1); }
+    snprintf(n->label, sizeof(n->label), "%s", lab);
+    n->left = l;
+    n->right = r;
+    n->a = n->b = n->d = n->h = 0;
+    return n;
 }
-
-static int position(Node *n) {
-    for (int i = 0; i < node_count; i++)
-        if (placed[i].node == n) return placed[i].x;
-    return -1;
+static int imax(int x,int y){ return x>y?x:y; }
+/* a = columns left of root, b = columns right of root, d = vertical drop to children, h = height */
+void measure(Node *n){
+    int len=(int)strlen(n->label), la=len/2, rb=len-1-len/2;
+    if(!n->left && !n->right){ n->a=la; n->b=rb; n->d=0; n->h=1; return; }
+    measure(n->left); measure(n->right);
+    int d=(n->left->b + n->right->a + 3)/2;
+    if(d<2) d=2;
+    n->d=d;
+    n->a=imax(la, d+n->left->a);
+    n->b=imax(rb, d+n->right->b);
+    n->h=d+imax(n->left->h, n->right->h);
 }
-
-static void print_tree(Node *root) {
-    char canvas[MAX_ROWS][MAX_WIDTH];
-    memset(canvas, ' ', sizeof(canvas));
-    node_count = next_x = max_depth = 0;
-    place(root, 0);
-
-    for (int i = 0; i < node_count; i++) {
-        Node *n = placed[i].node;
-        int row = placed[i].depth * 2;
-        int start = placed[i].x - (int)strlen(n->label) / 2;
-        for (int j = 0; n->label[j] && start + j < MAX_WIDTH; j++)
-            if (start + j >= 0) canvas[row][start + j] = n->label[j];
-        if (n->left) canvas[row + 1][(placed[i].x + position(n->left)) / 2] = '/';
-        if (n->right) canvas[row + 1][(placed[i].x + position(n->right)) / 2] = '\\';
+void draw(char **cv,Node *n,int r,int c){
+    int len=(int)strlen(n->label);
+    memcpy(&cv[r][c-len/2], n->label, len);
+    if(!n->left) return;
+    for(int k=1;k<n->d;k++){ cv[r+k][c-k]='/'; cv[r+k][c+k]='\\'; }
+    draw(cv,n->left,r+n->d,c-n->d);
+    draw(cv,n->right,r+n->d,c+n->d);
+}
+void print_tree(Node *n){
+    if(!n) return;
+    measure(n);
+    int w=n->a+n->b+1, h=n->h;
+    char **cv=malloc(h*sizeof(char*));
+    if(!cv){ fputs("Out of memory.\n", stderr); exit(1); }
+    for(int i=0;i<h;i++){
+        cv[i]=malloc(w+1);
+        if(!cv[i]){ fputs("Out of memory.\n", stderr); exit(1); }
+        memset(cv[i],' ',w); cv[i][w]='\0';
     }
-    for (int row = 0; row <= max_depth * 2; row++) {
-        int end = MAX_WIDTH - 1;
-        while (end >= 0 && canvas[row][end] == ' ') end--;
-        if (end >= 0) printf("%.*s\n", end + 1, canvas[row]);
+    draw(cv,n,0,n->a);
+    for(int i=0;i<h;i++){
+        int e=w; while(e>0 && cv[i][e-1]==' ') e--;
+        cv[i][e]='\0'; puts(cv[i]); free(cv[i]);
     }
+    free(cv);
+}
+char *read_expression(void) {
+    size_t length = 0;
+    size_t capacity = 128;
+    char *text = malloc(capacity);
+    if (!text) {
+        fputs("Out of memory.\n", stderr);
+        return NULL;
+    }
+
+    int ch;
+    while ((ch = getchar()) != EOF && ch != '\r' && ch != '\n') {
+        if (length == capacity - 1) {
+            if (capacity > (size_t)-1 / 2) {
+                fputs("Expression is too long.\n", stderr);
+                free(text);
+                return NULL;
+            }
+            capacity *= 2;
+            char *resized = realloc(text, capacity);
+            if (!resized) {
+                fputs("Out of memory.\n", stderr);
+                free(text);
+                return NULL;
+            }
+            text = resized;
+        }
+        text[length++] = (char)ch;
+    }
+    if (ch == EOF && ferror(stdin)) {
+        perror("Input error");
+        free(text);
+        return NULL;
+    }
+    text[length] = '\0';
+    return text;
 }
 
 
 /* Line 189 of yacc.c  */
-#line 137 "syntax-tree-for-arithmetric-expressions.tab.c"
+#line 171 "syntax-tree-for-arithmetric-expressions.tab.c"
 
 /* Enabling traces.  */
 #ifndef YYDEBUG
@@ -163,7 +197,7 @@ struct Node;
 
 
 /* Line 209 of yacc.c  */
-#line 167 "syntax-tree-for-arithmetric-expressions.tab.c"
+#line 201 "syntax-tree-for-arithmetric-expressions.tab.c"
 
 /* Tokens.  */
 #ifndef YYTOKENTYPE
@@ -171,8 +205,7 @@ struct Node;
    /* Put the tokens into the symbol table, so that GDB and other debuggers
       know about them.  */
    enum yytokentype {
-     VALUE = 258,
-     END_LINE = 259
+     VALUE = 258
    };
 #endif
 
@@ -183,12 +216,12 @@ typedef union YYSTYPE
 {
 
 /* Line 214 of yacc.c  */
-#line 66 "syntax-tree-for-arithmetric-expressions.y"
+#line 100 "syntax-tree-for-arithmetric-expressions.y"
  char *str; struct Node *node; 
 
 
 /* Line 214 of yacc.c  */
-#line 192 "syntax-tree-for-arithmetric-expressions.tab.c"
+#line 225 "syntax-tree-for-arithmetric-expressions.tab.c"
 } YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */
@@ -200,7 +233,7 @@ typedef union YYSTYPE
 
 
 /* Line 264 of yacc.c  */
-#line 204 "syntax-tree-for-arithmetric-expressions.tab.c"
+#line 237 "syntax-tree-for-arithmetric-expressions.tab.c"
 
 #ifdef short
 # undef short
@@ -415,20 +448,20 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  8
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   16
+#define YYLAST   14
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  11
+#define YYNTOKENS  10
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  5
 /* YYNRULES -- Number of rules.  */
 #define YYNRULES  10
 /* YYNRULES -- Number of states.  */
-#define YYNSTATES  19
+#define YYNSTATES  18
 
 /* YYTRANSLATE(YYLEX) -- Bison symbol number corresponding to YYLEX.  */
 #define YYUNDEFTOK  2
-#define YYMAXUTOK   259
+#define YYMAXUTOK   258
 
 #define YYTRANSLATE(YYX)						\
   ((unsigned int) (YYX) <= YYMAXUTOK ? yytranslate[YYX] : YYUNDEFTOK)
@@ -440,7 +473,7 @@ static const yytype_uint8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       9,    10,     7,     5,     2,     6,     2,     8,     2,     2,
+       8,     9,     6,     4,     2,     5,     2,     7,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -461,7 +494,7 @@ static const yytype_uint8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     1,     2,     3,     4
+       2,     2,     2,     2,     2,     2,     1,     2,     3
 };
 
 #if YYDEBUG
@@ -469,24 +502,24 @@ static const yytype_uint8 yytranslate[] =
    YYRHS.  */
 static const yytype_uint8 yyprhs[] =
 {
-       0,     0,     3,     6,    10,    14,    16,    20,    24,    26,
-      30
+       0,     0,     3,     5,     9,    13,    15,    19,    23,    25,
+      29
 };
 
 /* YYRHS -- A `-1'-separated list of the rules' RHS.  */
 static const yytype_int8 yyrhs[] =
 {
-      12,     0,    -1,    13,     4,    -1,    13,     5,    14,    -1,
-      13,     6,    14,    -1,    14,    -1,    14,     7,    15,    -1,
-      14,     8,    15,    -1,    15,    -1,     9,    13,    10,    -1,
-       3,    -1
+      11,     0,    -1,    12,    -1,    12,     4,    13,    -1,    12,
+       5,    13,    -1,    13,    -1,    13,     6,    14,    -1,    13,
+       7,    14,    -1,    14,    -1,     8,    12,     9,    -1,     3,
+      -1
 };
 
 /* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
 static const yytype_uint8 yyrline[] =
 {
-       0,    73,    73,    75,    76,    77,    79,    80,    81,    83,
-      84
+       0,   106,   106,   108,   109,   110,   112,   113,   114,   116,
+     117
 };
 #endif
 
@@ -495,8 +528,8 @@ static const yytype_uint8 yyrline[] =
    First, the terminals, then, starting at YYNTOKENS, nonterminals.  */
 static const char *const yytname[] =
 {
-  "$end", "error", "$undefined", "VALUE", "END_LINE", "'+'", "'-'", "'*'",
-  "'/'", "'('", "')'", "$accept", "input", "expr", "term", "factor", 0
+  "$end", "error", "$undefined", "VALUE", "'+'", "'-'", "'*'", "'/'",
+  "'('", "')'", "$accept", "input", "expr", "term", "factor", 0
 };
 #endif
 
@@ -505,22 +538,21 @@ static const char *const yytname[] =
    token YYLEX-NUM.  */
 static const yytype_uint16 yytoknum[] =
 {
-       0,   256,   257,   258,   259,    43,    45,    42,    47,    40,
-      41
+       0,   256,   257,   258,    43,    45,    42,    47,    40,    41
 };
 # endif
 
 /* YYR1[YYN] -- Symbol number of symbol that rule YYN derives.  */
 static const yytype_uint8 yyr1[] =
 {
-       0,    11,    12,    13,    13,    13,    14,    14,    14,    15,
-      15
+       0,    10,    11,    12,    12,    12,    13,    13,    13,    14,
+      14
 };
 
 /* YYR2[YYN] -- Number of symbols composing right hand side of rule YYN.  */
 static const yytype_uint8 yyr2[] =
 {
-       0,     2,     2,     3,     3,     1,     3,     3,     1,     3,
+       0,     2,     1,     3,     3,     1,     3,     3,     1,     3,
        1
 };
 
@@ -529,8 +561,8 @@ static const yytype_uint8 yyr2[] =
    means the default is an error.  */
 static const yytype_uint8 yydefact[] =
 {
-       0,    10,     0,     0,     0,     5,     8,     0,     1,     2,
-       0,     0,     0,     0,     9,     3,     4,     6,     7
+       0,    10,     0,     0,     2,     5,     8,     0,     1,     0,
+       0,     0,     0,     9,     3,     4,     6,     7
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
@@ -541,17 +573,17 @@ static const yytype_int8 yydefgoto[] =
 
 /* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
    STATE-NUM.  */
-#define YYPACT_NINF -7
+#define YYPACT_NINF -5
 static const yytype_int8 yypact[] =
 {
-      -3,    -7,    -3,     7,     5,    -6,    -7,    -2,    -7,    -7,
-      -3,    -3,    -3,    -3,    -7,    -6,    -6,    -7,    -7
+      -1,    -5,    -1,     6,     4,    -3,    -5,    -4,    -5,    -1,
+      -1,    -1,    -1,    -5,    -3,    -3,    -5,    -5
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-      -7,    -7,    12,     2,     3
+      -5,    -5,    10,     1,     2
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]].  What to do in state STATE-NUM.  If
@@ -561,22 +593,22 @@ static const yytype_int8 yypgoto[] =
 #define YYTABLE_NINF -1
 static const yytype_uint8 yytable[] =
 {
-       1,    12,    13,    10,    11,     0,     2,     8,    14,     9,
-      10,    11,    15,    16,     7,    17,    18
+       9,    10,     1,    11,    12,    13,     8,     2,     9,    10,
+      14,    15,     7,    16,    17
 };
 
-static const yytype_int8 yycheck[] =
+static const yytype_uint8 yycheck[] =
 {
-       3,     7,     8,     5,     6,    -1,     9,     0,    10,     4,
-       5,     6,    10,    11,     2,    12,    13
+       4,     5,     3,     6,     7,     9,     0,     8,     4,     5,
+       9,    10,     2,    11,    12
 };
 
 /* YYSTOS[STATE-NUM] -- The (internal number of the) accessing
    symbol of state STATE-NUM.  */
 static const yytype_uint8 yystos[] =
 {
-       0,     3,     9,    12,    13,    14,    15,    13,     0,     4,
-       5,     6,     7,     8,    10,    14,    14,    15,    15
+       0,     3,     8,    11,    12,    13,    14,    12,     0,     4,
+       5,     6,     7,     9,    13,    13,    14,    14
 };
 
 #define yyerrok		(yyerrstatus = 0)
@@ -1390,70 +1422,70 @@ yyreduce:
         case 2:
 
 /* Line 1455 of yacc.c  */
-#line 73 "syntax-tree-for-arithmetric-expressions.y"
-    { root=(yyvsp[(1) - (2)].node); ;}
+#line 106 "syntax-tree-for-arithmetric-expressions.y"
+    { root=(yyvsp[(1) - (1)].node); ;}
     break;
 
   case 3:
 
 /* Line 1455 of yacc.c  */
-#line 75 "syntax-tree-for-arithmetric-expressions.y"
+#line 108 "syntax-tree-for-arithmetric-expressions.y"
     { (yyval.node)=mk("+",(yyvsp[(1) - (3)].node),(yyvsp[(3) - (3)].node)); ;}
     break;
 
   case 4:
 
 /* Line 1455 of yacc.c  */
-#line 76 "syntax-tree-for-arithmetric-expressions.y"
+#line 109 "syntax-tree-for-arithmetric-expressions.y"
     { (yyval.node)=mk("-",(yyvsp[(1) - (3)].node),(yyvsp[(3) - (3)].node)); ;}
     break;
 
   case 5:
 
 /* Line 1455 of yacc.c  */
-#line 77 "syntax-tree-for-arithmetric-expressions.y"
+#line 110 "syntax-tree-for-arithmetric-expressions.y"
     { (yyval.node)=(yyvsp[(1) - (1)].node); ;}
     break;
 
   case 6:
 
 /* Line 1455 of yacc.c  */
-#line 79 "syntax-tree-for-arithmetric-expressions.y"
+#line 112 "syntax-tree-for-arithmetric-expressions.y"
     { (yyval.node)=mk("*",(yyvsp[(1) - (3)].node),(yyvsp[(3) - (3)].node)); ;}
     break;
 
   case 7:
 
 /* Line 1455 of yacc.c  */
-#line 80 "syntax-tree-for-arithmetric-expressions.y"
+#line 113 "syntax-tree-for-arithmetric-expressions.y"
     { (yyval.node)=mk("/",(yyvsp[(1) - (3)].node),(yyvsp[(3) - (3)].node)); ;}
     break;
 
   case 8:
 
 /* Line 1455 of yacc.c  */
-#line 81 "syntax-tree-for-arithmetric-expressions.y"
+#line 114 "syntax-tree-for-arithmetric-expressions.y"
     { (yyval.node)=(yyvsp[(1) - (1)].node); ;}
     break;
 
   case 9:
 
 /* Line 1455 of yacc.c  */
-#line 83 "syntax-tree-for-arithmetric-expressions.y"
+#line 116 "syntax-tree-for-arithmetric-expressions.y"
     { (yyval.node)=(yyvsp[(2) - (3)].node); ;}
     break;
 
   case 10:
 
 /* Line 1455 of yacc.c  */
-#line 84 "syntax-tree-for-arithmetric-expressions.y"
+#line 117 "syntax-tree-for-arithmetric-expressions.y"
     { (yyval.node)=mk((yyvsp[(1) - (1)].str),NULL,NULL); free((yyvsp[(1) - (1)].str)); ;}
     break;
 
 
 
 /* Line 1455 of yacc.c  */
-#line 1457 "syntax-tree-for-arithmetric-expressions.tab.c"
+#line 1489 "syntax-tree-for-arithmetric-expressions.tab.c"
       default: break;
     }
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);
@@ -1665,15 +1697,22 @@ yyreturn:
 
 
 /* Line 1675 of yacc.c  */
-#line 86 "syntax-tree-for-arithmetric-expressions.y"
+#line 119 "syntax-tree-for-arithmetric-expressions.y"
 
 void yyerror(const char*s){ fprintf(stderr,"Parse error: %s\n",s); }
-int main(void) {
+int main(void){
     printf("Enter expression: ");
-    if (yyparse() == 0) {
+    fflush(stdout);
+    char *text = read_expression();
+    if (!text) return 1;
+    YY_BUFFER_STATE buffer = yy_scan_string(text);
+    int result = yyparse();
+    yy_delete_buffer(buffer);
+    free(text);
+    if (result == 0) {
         puts("\nSyntax Tree:");
         print_tree(root);
     }
-    return 0;
+    return result;
 }
 
