@@ -365,9 +365,19 @@ static char *yy_last_accepting_cpos;
 #define YY_MORE_ADJ 0
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
-#line 1 "symbol_table.l"
+#line 1 "symbol-table.l"
 #define INITIAL 0
-#line 3 "symbol_table.l"
+/* Sample Input :
+1
+count int global 2
+1
+total float global 3
+2
+count
+3
+4
+*/
+#line 14 "symbol-table.l"
 #include <errno.h>
 #include <limits.h>
 #include <stdio.h>
@@ -378,7 +388,6 @@ char *yytext;
 enum { TEXT = 256, NUMBER, INVALID };
 static long number;
 static char text[128];
-int yylex(void);
 
 typedef struct Symbol {
     char name[64], type[32], scope[32];
@@ -419,9 +428,8 @@ static int insert(const char *name, const char *type, const char *scope, int lin
 
 static int read_text(char *out, size_t size) {
     int token = yylex();
-    size_t length = strlen(text);
-    if (token != TEXT || length >= size) return 0;
-    memcpy(out, text, length + 1);
+    if (token != TEXT || yyleng >= (int)size) return 0;
+    memcpy(out, text, yyleng + 1);
     return 1;
 }
 
@@ -448,7 +456,8 @@ static void release_table(void) {
         }
 }
 
-#line 452 "lex.yy.c"
+int yylex(void);
+#line 461 "lex.yy.c"
 
 /* Macros after this point can all be overridden by user definitions in
  * section 1.
@@ -599,9 +608,9 @@ YY_DECL
 	register char *yy_cp, *yy_bp;
 	register int yy_act;
 
-#line 84 "symbol_table.l"
+#line 94 "symbol-table.l"
 
-#line 605 "lex.yy.c"
+#line 614 "lex.yy.c"
 
 	if ( yy_init )
 		{
@@ -686,7 +695,7 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 85 "symbol_table.l"
+#line 95 "symbol-table.l"
 {
     errno = 0;
     number = strtol(yytext, NULL, 10);
@@ -695,7 +704,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 90 "symbol_table.l"
+#line 100 "symbol-table.l"
 {
     if (yyleng >= sizeof(text)) return INVALID;
     memcpy(text, yytext, yyleng);
@@ -705,15 +714,15 @@ YY_RULE_SETUP
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 96 "symbol_table.l"
+#line 106 "symbol-table.l"
 ;
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 97 "symbol_table.l"
+#line 107 "symbol-table.l"
 ECHO;
 	YY_BREAK
-#line 717 "lex.yy.c"
+#line 726 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1599,7 +1608,7 @@ int main()
 	return 0;
 	}
 #endif
-#line 97 "symbol_table.l"
+#line 107 "symbol-table.l"
 
 int main(void) {
     int choice, line;

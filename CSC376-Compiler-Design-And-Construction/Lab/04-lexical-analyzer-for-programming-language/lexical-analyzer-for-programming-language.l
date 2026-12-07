@@ -3,6 +3,18 @@ int main() {
     int a = -7;
     float b = 3.14;
     char c = 'y';
+    char message[] = "hello";
+    if (a < 0) {
+        return 1;
+    }
+    // result
+}
+*/
+
+int main() {
+    int a = -7;
+    float b = 3.14;
+    char c = 'y';
     return 0;
 }
 */

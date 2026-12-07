@@ -367,7 +367,7 @@ char *yytext;
 /* Sample Input :
 a quick! brown? Fox jumps over 13 lazy dogs.
 */
-#line 5 "letters-numbers-and-others.l"
+#line 6 "letters-numbers-and-others.l"
 #include <stdio.h>
 #line 373 "lex.yy.c"
 
@@ -520,7 +520,7 @@ YY_DECL
 	register char *yy_cp, *yy_bp;
 	register int yy_act;
 
-#line 7 "letters-numbers-and-others.l"
+#line 8 "letters-numbers-and-others.l"
 
 #line 526 "lex.yy.c"
 
@@ -607,27 +607,27 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 8 "letters-numbers-and-others.l"
+#line 9 "letters-numbers-and-others.l"
 { printf("Word : %s\n", yytext); }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 9 "letters-numbers-and-others.l"
+#line 10 "letters-numbers-and-others.l"
 { printf("Number : %s\n", yytext); }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 10 "letters-numbers-and-others.l"
+#line 11 "letters-numbers-and-others.l"
 { /* ignore whitespace */ }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 11 "letters-numbers-and-others.l"
+#line 12 "letters-numbers-and-others.l"
 { printf("Other : %s\n", yytext); }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 12 "letters-numbers-and-others.l"
+#line 13 "letters-numbers-and-others.l"
 ECHO;
 	YY_BREAK
 #line 634 "lex.yy.c"
@@ -1516,7 +1516,7 @@ int main()
 	return 0;
 	}
 #endif
-#line 12 "letters-numbers-and-others.l"
+#line 13 "letters-numbers-and-others.l"
 
 int yywrap()
 {

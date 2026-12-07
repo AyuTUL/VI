@@ -1,3 +1,14 @@
+/* Sample Input :
+1
+count int global 2
+1
+total float global 3
+2
+count
+3
+4
+*/
+
 %option noyywrap
 %{
 #include <errno.h>
