@@ -1,0 +1,21 @@
+3.
+Issues in implementation with solution:
+1. bugs & logic errors:
+- syntax faults/algorithm failure scausing crashes/data corruption
+- implement automated unit testing, static code analysis, pair programming, software inspections
+
+2. compatability issues:
+- hardware, os upgrades, 3rd party API changes breaking software execution
+- decouple modules ia standard interfaces, isolate nvironemtns using containerization & run automated cross platform continuous integration builds
+
+3. security vulnerabilities:
+- insecure coding exposing apps to SQL injection, buffer overflow, unauthorized access
+- apply strict input validation, RBAC, data encryption, automated security vulnerability scanners
+
+4. performance bottlenecks:
+- inefficient memory utilization, sub optimal db queries causing latency
+- refactor code, optimize algorithms, implenet data caching, run performance/stress testing
+
+5. maintenance & scalability issues:
+- monolithic spaghetti code that is costly to modify & scale
+- enforce OOD princples and apply GoF design patterns

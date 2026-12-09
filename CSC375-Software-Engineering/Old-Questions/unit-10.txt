@@ -75,7 +75,7 @@ Factors influencing Software Pricing:
 - Market entry & opportunity
 - Estimation uncertainty
 - Unclear requirements
--Financial health
+- Financial health
 
 Disadvantages of COCOMO Model:
 - over reliance of KLOC

@@ -1,6 +1,6 @@
 1.
 Software Inspection:
-- formal quality control technique to vrify that documentation & source code produced during dev phase remain consistent with specifications from previous phase
+- formal quality control technique to vrify that documentation & source code produced during dev phase remain consistent with specifications from previous phase respecting organizational rules
 - static verification, system repsetnation like requirement documents, UML design diagrams, source code are analyzed without executing sofwater on computer
 - catches defects early when they are much cheaper to fix than during dynamic program testing
 
@@ -79,4 +79,34 @@ Development Testing:
 4. Regression Testing:
 - retesting previously validated sofwatre features after code changes to ensure no unintended side effects/new bugs were introduced
 
+Release Testing:
+- black box testing executed on complete system release intended for external clinets to prove that software delivers specified functionality, performance & dependability
+
+1. Requirements Based Testing: systematic approach where each requirement listed in SRS is converted into 1/more test cases to gurantee complete specification coverage
+
+2. Scenario Testing: using realistic stories representing typical end to end user workflows to test multiple features concurrently
+
+3. Performance Testing: increasing system load incrementally to verify throughput limits under expected demand
+
+4. Stress Testing: pushing system demand beyond max design limits until it fails to evaluate graceful degradation & failure handling
+
+User Testing:
+- target end users experiments with software in their actual operational environment
+
+1. Alpha Testing: selected group of users work closely with internal devs to test early software releases
+
+2. Beta Testing: feature complete pre-release build is delivered to broader group of external users to experiment with & report bugs
+
+3. Acceptance Testing: formal testing conducted by customer using real operational data to decide whether to accept & deploy product
+
+
+
 TDD Test Driven Development: FIG
+- agile engineering practice from XP where automated etest cases are written before riting production code
+
+5 step cycle: IWRIR
+1. Identify required increment: select small chunk of functionality implementable in few lines of code
+2. Write automated test: write automated test case reflecting requirements for that increment
+3. Run test: execute test suite, new test fails because implementation code doesn't exist yet, confirming test is valid
+4. Implement code & refactor: write minimal production code needed to pass test & refactor existing code
+5. Re-run test: once all test pass, repeat cycle for next feature increment
