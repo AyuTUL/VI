@@ -1,0 +1,82 @@
+1.
+Software Inspection:
+- formal quality control technique to vrify that documentation & source code produced during dev phase remain consistent with specifications from previous phase
+- static verification, system repsetnation like requirement documents, UML design diagrams, source code are analyzed without executing sofwater on computer
+- catches defects early when they are much cheaper to fix than during dynamic program testing
+
+Roles: RAMCIR
+- author: creates work proddcut, edxplains bg context, fixes defects during inspection
+- moderator: leads, plans, coordinates inspection, reports progress to chief moderator
+- chief moderator: responsible ofr overall process improvmenet, standards development, checklist updates
+- reader: reads through document or code line by line out loud during formal meeting
+- recorder: documents all defects, omissions, anomaly, inconsistency found during inspection
+- inspector: team members who examine work product to identify errors, omissions and inconsistencies
+
+process: FIG POIIRF
+- planning: moderator forms inspection team, organizes meeting facilities, ensures work product & specifications are complete
+- overview: author presents background context & objectives of work product to inspection team to explain scope
+- individual preparation: inspoectors independently study sdpecifications and work product prior to meeting using fault checklist to locate potential defects
+- inspection meeting: reader reads work product part by part; inspectors point out defects which are logged by recorder, short, < 2 hours, focused on defect detection, not correction
+- rework: author resolves all logged defects by modifying code/document according to action plan
+- follow up: moderator verifies all changes were made correctly and decides if reinspection is required before approving release
+
+
+
+2.
+Verification						Validation
+- checking documents, deisng, codes and programs	- testing and validating acutal product
+- stastic testing without execution of code		- dynamic testing execution of code 
+- reviews, walthroughs, inpesctions, desk checking	- black box, white box, non fiunctional 							testing
+- whether software conforms to the specifications 	- whether software meets requiermtns of 							customer
+- find bugs in early stage of development		- finds bugs not found by verficaiton
+- goal is application and sofwatre architecture and	- goal is actual product
+specification
+- done by QA team					- done by testing team
+- before validation					- after verification
+- performed by human					- perform by computer
+
+
+
+5.
+Software Testing: FIG hamrocsit
+- systematic technique to evaluate app to identify gaps, errors or missing requirements
+- ensure total sofwatre quality including functional correctness, performance, security & UX
+
+
+
+Black box testing					White box testing
+- evaluate system behavior from outside without viewing - evaluates internal code logic, control flow, intenal code/logic			data structures and algorithms
+- no knowledge of internal programming languages or code- requires full access and knowledge of source
+structure, relies on SRS specifications			code architecture
+- by independent QA testers, release testers, end users	- by software developers during unit and 							development testing
+- test cases derived from functional specifications and	- test cases derived from internal path 							analysis, condition branches and statements
+- equivalence partitioning, boundary values analysis,	- statement coverage, branch covergage, apth 							testing, control flow graph testing
+- used during system testing, relase testing, acceptance- unit tesinf and initial component integration
+testing							testing
+- high level						- low level
+
+
+
+Development Testing:
+- conducted by internal dev team during system construction to discover bugs early
+
+1. Unit Testing:
+- evaluate individual units, fuinctions, emthods independently to ensure they work correctly & satisfy specified requirements
+- developers write automated test cases to execute code with varied input & verify output
+
+2. Integration Testing:
+- verifies interactions, interfaces, data flow &  communication between sofwatre components
+- strategies:
+	- big bang: all moudels are integrated & tested simultaneously in 1 step
+	- incremental: modules are combined and tested gradually
+		- top-down: high level to low
+		- bottom-up: low level utility to high level main routines
+		- sandwich: combine simultaneously
+
+3. System Testing:
+- evaluate complete integrated software system as a whole to verify all hardware & software components work together as intended
+
+4. Regression Testing:
+- retesting previously validated sofwatre features after code changes to ensure no unintended side effects/new bugs were introduced
+
+TDD Test Driven Development: FIG

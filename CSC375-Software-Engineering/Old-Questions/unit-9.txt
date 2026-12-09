@@ -1,0 +1,108 @@
+1.
+Software Maintenance:
+- ongoing software enginerring activity concerned with monitoring, evaluating, modifying existing operational IS to incorporate required/desirable improvements
+- post deployment tasks like removing design/programming bugs, updating system documentation, test cases, adjusting user support infrastructure
+
+Need:
+- correction of bugs: discovered during active system usage
+- adapting to environmental changes: compatible with new hardware,os
+- removing obsolete functions: legacy features not aligned with business process
+- performance & design enhancement: to simplify future modifications
+
+System Evolution:
+- natural/intentional change that occurs in system over time in aspects like structure, function, behavior & performance by internal/external factors
+
+Evolution Process: RAPIR
+1. Change Requests: change request is submitted by end user/management/system auditos due to undiscovered bugs, business shifts, new requirements
+
+2. Impact Analysis: engineers evaluate proposed changes to determine which system components are affected, assessing technical ferasiblity, risks, financial costs
+
+3. Release Planning: once approved, proposed modifcations are gropued into planned system release, 3 tasks:
+	- fault repair: urgent coding/design defects
+	- platform adaptation: updating components to comply with changed hardware/os environment
+	- system enchancement: adding new functional capabilities requested by stakeholders
+
+4. Change Implementation: programmewwrs modify system source code, refactor structure, update documentation & re run validation tests
+
+5. System Release: updated software version is packaged, deployed to client environment & verified, process loops back as new change request arise over operational lifespan
+
+
+
+3.
+Types of Maintenance: PAPC
+1. Perfective: 50%
+- adding new functional capabilities/enchancing system performance
+- shifting business goals, new ruglatory laws, user feature requests
+- eg: ingrating MFA, auto pdf generation
+
+2. Adaptive: 25%
+- modifying software to maintain usability in changing technical environemnet
+- hardware shifts, os updates, database upgrades, new 3rd party APIs
+- eg: updating app to support android 14 or migrating from MySQL to PostgreSQL
+
+3. Preventive: 5%
+- restructuring & optimizing code to prevent future defects
+- code complexity buildup, poor documenetation, sub optimal algorithms
+- eg: refactoring monolithic functions, re documenting legacy modules, optimizing db queries
+
+4. Corrective: 20%
+- repairing processing errors, logic faults or code bugs
+- system failures, incorrect calculation outputs or crashes during active use
+- eg: fixing arithment calc bug, fixing memory leak
+
+
+
+4.
+Legacy System:
+- older sofwater apps that have been in active operation for long time & have become increasingly difficult to maintain, update, modify
+
+Characteristics:
+- built using outdated programming languages, legacy compilers, unsupported frameworks
+- depened on obsolete hardware architecture or older mainframe os
+- lack of structured documentation, test suites or original development knowledge due to staff turnover
+- rely on custom data strucurres or propeitary communication protocols that hinder integration with modern web services
+
+Importance:
+- mission critical operations: manage core operational functions, business logic & transactional records, eg: airline reservation platoforms, govt tax db
+
+- repositories of organizational rules: decades of opration, source code has embedded thouisands of comple business rules, edge case exception, legal compliance procedures that aren't documented anywhere else
+
+- high replacement risks: if new system experiences unexpected failures post launch, organizational services collapse
+
+Challenges: MISC
+- maintenance
+- integration
+- security
+- cost
+
+Stragies for evolution:
+- scrap system completely: not contributing to business process
+- reengineer system to improve maintainability
+- leave system unchanged & continue with regular maintenance: required & usable
+- replace all/part with new system
+
+
+
+6.
+Re-engineering					Reverse Engineering
+- modifying existing system to restructure	- analyze existing sofwatre to identify 
+architecture, code, data to imorive 		components, relationships, extract high level
+functionality, maintainability			repesntation of its design & behavior
+- transform, modernize, clean legacy software	- comprehend & document legacy source code,
+for easy maintain & scale			data flows & architectural design
+- active source code modification including	- no source code modification, purely 
+restructuring logic, refactoring, db migration	analytical knowledge extraction
+- moves forward from reverse engi->restructuring- moves backward from low level implementation 
+->refacotring->forward engi			to high level design specifications
+- imporves maintainability, performance,	- preserves external behavior completely,  
+functional features				creates documentation artifacts
+- broader					- sub activity
+
+
+
+Cost of Maintenace: 60-80% of budget
+- latent defects: unknown existing erros after installation
+- no. of customers: more more
+- quality of documentation: higher lower
+- tools: tools that auto produce documentation will lower cost
+- well structured programs: easier to fix

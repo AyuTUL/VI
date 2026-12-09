@@ -1,0 +1,191 @@
+1.
+Software Estimation:
+- predicting size, effort, time & cost required to build software system
+
+Advantages:
+- budget & cost control
+- resource allocation
+- schedule & milestone feasibility
+- bidding & proposal support
+- risk reduction
+
+COCOMO Constructive Cost Model:
+- algorithmic software cost estimation model developed by Barry Boehm
+- estimates effort in PM Person-Months, development time in M Months & total rppoject cost based on estimated size of software expressed in KLOC Kilo Lines of Code
+
+Modes:
+1. Organic:
+- small, straightforward projects
+- developed by small teams with good domain experience working under flexible requirements
+- 2-50 KLOC
+- eg: simple payroll systems, inventory tools
+
+2. Semi-Detached:
+- intermediate project size and complexity
+- mix of experienced and inexperienced staff facing moderate constraints
+- 50-300 KLOC
+- eg: developing new DBMS
+
+3. Embedded:
+- complex software developed under tight operational, hardware and regulatory constarints
+- 300 & above KLOC
+- eg: flight control systems, real time medical software
+
+Levels:
+1. Basic:
+- static model calculating effort & time as single variable function of software size in KLOC
+	E = a x KLOC^b [P-M]
+	D = c x E^d [M]
+	SS = E/D [person]
+	P = KLOC/E
+
+Coefficients Table:
+Coefficients	a	b	c	d
+Organic		2.4	1.05	2.5	0.38
+Semi-Detached	3.0	1.12	2.5	0.35
+Embedded	3.6	1.20	2.5	0.32
+
+2. Intermediate:
+- modifies base effort by multiplyging with EAF Effort Adjustment Factor derived from 15 cost drivers across 4 categories PPPH Product, Personnel, Project, Hardware
+	E = ai x (KLOC^bi) x EAF [P-M]
+	D = c x E^d [M]
+
+Coefficients Table:
+Coefficients	ai	bi	ci	di
+Organic		3.2	1.05	2.5	0.38
+Semi-Detached	3.0	1.12	2.5	0.35
+Embedded	2.8	1.20	2.5	0.32
+
+3. Detailed:
+- applies phase specific effort mulitpliesr across 6 hierarchical SE phases:
+	- System Structure: High-level architectural design and database layout.
+	- Component Structure: Detailed subsystem and module design.
+	- Module Code and Test: Individual unit coding and testing.
+	- Integration and Test: Putting modules together to verify overall system behavior.
+	- Cost Constructive Model (Operation/Maintenance): Final tuning, deployment, and 		lifecycle adjustments.
+
+
+
+2.
+Software Pricing:
+-determines financial quote presented to clients to secure contracts
+- pricing must balance cost recovery with strategic business goals
+
+Factors influencing Software Pricing:
+- Market entry & opportunity
+- Estimation uncertainty
+- Unclear requirements
+-Financial health
+
+Disadvantages of COCOMO Model:
+- over reliance of KLOC
+- ignores non coding effort
+- historical bias due to fixed coefficients
+
+
+
+3.
+Steps for COCOMO Model:
+- estimate software size in KLOC
+- determine project mode as organic, semi-detached or embedded
+- apply basic equations to calculate base effort and scheduled time
+- calculate resource metrics Average Resource Size & Software Productivity
+
+
+
+6.
+SPM Software Project Management:
+- structure approach to planning, implementing, monitoring & controlling software projects to deliver quality products on time & within budget
+- prevents project failure like late delivery, cost overruns, unmet requirements
+
+Activites: PPRRPR
+1. Proposal Writing: drafting contract proposals detailing project objectives, execution plans, cost estimates & justification to win client bids
+
+2. Project Planning & Scheduling: breadking down total work into disctinct tasks, identifying dependicesm allocating resources & setting milestones
+
+3. Resource Management: assigning developers, hardware equipment, software tools & budget based on skill sets & availability
+
+4. Risk Management: identifying, analyzing, formulating strategies to handle threats before they impact project
+
+5. People Management: defining team roles, composing balanced teams, resolving interpersonal conflicts & evaluating performance
+
+6. Reporting & Presentation: producing concise progress reports for clients & organizational management
+
+
+
+7.
+Risk Management: FIG
+- identifying risks that might affect project schedule/quality and taking action to avoid these risks
+- establishing probality that will occur and their consequences
+
+Stages: IAPM
+1. Risk Identification: 
+- discovering potential project, product & business threats using past experience & team brainstorming
+- types of risk that may arise: POTTR
+	- technology: derived from software/hardware
+	- people: associated with people in dev team
+	- organizational: derived from organizational environment
+	- tool: derived from CASE tools/support software
+	- requirement: derived from change to customer requirement
+
+2. Risk Analysis: 
+- identify probability of occurrence of risk and their impact
+- very low(<10%), low(10-25%), moderate(26-50%), high(51-75%), very high(>75%)
+- tabulated according to seriousness so management can focus on critical threats first
+
+3. Risk Planning: MAC
+- considering key risks that have been identified nad formulation of strategies:
+	- Avoidance: probability that risk will arise will be reduced
+	- Minimization: impact of risk will be reduced
+	- Contingency: prepared for the worst and hav strategy to deal with it
+
+4. Risk Monitoring: continuously evaluating risk factors at every milstone meeting to check if probabilities or impacts have shifted
+
+
+
+8.
+Types of Risks: PPB
+1. Project: affecting project schedule/resources, eg: dev turnover, hardware delay
+2. Product: affecting software quality/performance, eg: 3rd party component failing testing
+3. Business: affecting organizational profit, eg: competitor releasing similar product first
+
+
+
+9.
+Project Scheduling:
+- seprates total project work into discrete activites & organizes them into coherent sequence to optimize workforce usage
+
+Principles: CIDTT
+1. Compartmentalization: definining distinct, manageable tasks
+2. Interdependency: mapping parallel vs sequential task dependencies
+3. Defined Responsibilites & Outcomes: every scheduled task must have assigned personnel & 4. measurable deliverable/milestone
+4. Time Allocation: assigning start/end dates, effort days & personnel to tasks
+5. Tools: visualized using gantt charts, activity network diagrams & task dependency tables
+
+
+
+10.
+SCM Software Configuration Management:
+- handling changes & keeping track fo different verisiosn in sofwatre system
+- policies, processes & tools to manage evoliving software
+- prevents loss of track regarding which component versiosn and modifications belong to which release
+
+Activities: VCSR
+1. Version Management: tracking multiple versions of software compoenetns & ensuring parallel developer edits dont conflict
+
+3. Change Management: tracking change requests, evaluating technical impact & approving/rejecting changes
+
+4. System Building: compiling source code, libraries & configuration files into executable builds
+
+5. Release Management: packaging, documenting & distributing official sofwatre releases to clients
+
+
+
+15.
+SQM Software Quality Management: APC
+- ensures delivered software achieves required quality standards through process improvements & systematic checks
+
+Activities: APC
+1. QA Quality Assurance: developing organizational procedures & standards for quality at an organizational level
+2. QP Quality Planning: selecting & tailoring standards & procedures to create a project-specific quality plan
+3. QC Quality Control: monitoring & verifying that the team follows established best practices during development
