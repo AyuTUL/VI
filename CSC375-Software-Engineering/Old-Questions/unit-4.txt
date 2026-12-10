@@ -1,0 +1,66 @@
+1.
+Requirements Engineering: FIG
+- discovering, analyzing, speceifying, validating & mainintg software requimetns theought SDLC
+- establishes what services customer requires from system & opertainoal contraints under which it must operate
+
+1. Feasibility Study:
+- intial assessment evaluating wheter propsed project is technically, economically, leaggly, organizationally, schedule achievable
+- produces feasiilty report
+
+2. Requirements Elicitation & Analysis:
+- collaborating directly with stakeholders to discover sytem boundaries, domain rulkes, required serceis, operational constraints
+- produces system's model
+
+	-discovery & understanding
+	-classification & organization
+	-prioritization & negotiation
+	-documentation
+
+3. Rrequiremetns Specification:
+- transalting gathered requirement into formal, strcutred document detailing high levl user rqeuiremtsn and technical sytem requiremts
+
+4. Requirements Validation:
+- inspecting requiremnts specficiton to ensure it accurately refelects customer expectation & is free of errors, ambiguities & contradictions
+- produces SRS
+
+
+
+5.
+Requirement Elicitation Techniques:
+1. Interviews:
+	-Open
+	-Closed
+2. Ethnography:
+3. Viewpoints:
+	-Interactor
+	-Indirect
+4. Scenario
+5. Use case
+
+
+
+6.
+Types of Requirements:
+1. Functional: services system must and must not provide, if/then, input validfation
+2. Non-Functional: quality attributes, performance, responsiveness, usability, security, reliability
+3. User: highi evel statements in natural language with diagrams that show services system is expected to provide & operational constraints
+4. System: system's functions, services,operatinal contrainst in detail strcutre, shall statements
+5. Domain: app domain
+
+
+
+10.
+SRS Document:
+- official legal, technical contract between clients and devs
+
+1. Category
+2. Purpose
+3. Scope
+4. Introduction
+5. Advantages
+6. Functional Requirements
+7. Non-Functional Requirements
+8. Software Tools & Stack
+9. Deployment Environment
+10. Hardware Specifications
+11. Project Schedule & Gantt Chart

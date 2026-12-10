@@ -1,0 +1,112 @@
+1.
+Architectural Design:
+- creative process in which software architect designs system organization that satiffies both funcational & non functional requirements
+- reflect high level structural choices made early in lifecycle that affect system performance, maintainability, reliability, security
+
+Key Decisions: ASLDD
+- selecting architectural style/pattern: kayered, client server, pipe & filter, MVC
+- decomposing system components:  decide how responsiblites are partionned into modules, sub componenets
+- language & framework selection: choosing languaes, middleware, libraries that affect execution speed
+- db schema & data access layer: designing data storage, caching, retrieval strategies to ensure concurreny & security
+- deployment topology: plaaning how software units deploy onto physical hardware nodes/cloud environment
+
+MVC Model-View-Controller Pattern: FIG
+- separates sofwatre into presentation, user interaction & business data
+- 3 logicval components that interact  asynchronously
+- used when there are multiple ways to view & interact with data or future presentation requiremetns are unknown
+- allows business data to change independently of visual representation, support smulktiple views of same data simultaneously
+- extra code and complexity for simple data models
+
+1. Model:
+- encapsulates business data, db persistence, domain rules
+- handles data & operations on it
+
+2. View:
+- formats &  renders data to user
+- manage UI forms & dynamic pae generation
+
+3. Controller:
+- intercepts user inputs/events, processes requrest, u0pdates Model & select appropriate views
+
+
+Client-Server Architecture: FIG
+- set of standalone services delivered by centralized server accessed by distributed clients over network
+- used when shared data in db needs to be accessed from multiple locations or when server replication is required for variable loads
+- servers can be distributed across network, core processing services ar hared rather than duplicated adross clients
+- each server acts as single point of failure for DoS attacks, network performance impacts execution speed\
+
+
+Pipe & Filter Architecture: FIG
+- transforms data sequentially through sreis of discrete processing compnets called filters connected by data channels called pipes
+- used in batch processing & transaction data processing apps where inputs transform thoourhg sequential stages
+- highly modular, supports transfomartion component reuse, filters can execute sequentially/concurrently
+- requires comman data format agreement between consecutive filters, format parsing/unparsing introduces performance overhead
+
+
+Layered Architecture: FIG
+- organizes sofwatre into vertical/horizontal layesr hwere each layer provides services strictly to layer directly above it
+- used when building new feaures on top of existing systems, dev is spread across specialized tesrms, multi level security is required
+- supports replacing entire laysres as longas interface contracts remain intact, allows redundant security checks in lower layers
+- strict sepration is difficult in practice, multie layer interpretation introduces performance overhead
+
+
+Repository Architecture: FIG
+- subsystems dont communicate with each other directly, shared system data is managed in central repo accessible to all components
+- used in data driven systems where large volumes of long lived shared data are produced by one component & consumed bu others
+- high component independces, data modification auto propagates to all connected tools, centralized data backup & security
+- repo acts as single point of failure & bottlenect for high volume transactions
+
+
+
+3.
+EDA Event Driven Architecture: FIG
+- application architecture pattern to detect business events & react to them asynchronously in real time
+
+Event Producer: detects state change/user action & emits async event message containing event payload data
+Event Broker: receives event messagefs, categorizes them into topic ques & routes them to interest subscribers without watitng for response
+Event Consumber: autonomus services subscribed to specifc topic quese consume events & execute downstream business logic independently
+
+
+
+
+5.
+Modular Decomposition: FIG
+- breaking down complex software system into hierarchy of smaller manageable independent compponents & explicit inter component interfaces
+
+Cohesion: measure of functional strength withing single module
+Coupling: measure of interdepedce between different modules
+
+
+4+1 Architectural View: FIG
+- architecture framework designed to describe structre & organzatio of complex system from perspective of different project stakeholders
+- 4 primary views with 1 unifying view
+
+1. Logical:
+- end users
+- address functional capabilities, services delivered by system
+- staic structural view, modeling key domain abstraction as objects, object classes
+- class, state diagram
+
+2. Process View:
+- system integraots & performance engineers
+- moedsl dybnamic runtime behavior & executon flow of system
+- explains how processes interact, communicate & handle exction over time
+- sequence, activity, communication diagram
+
+3. Development View:
+- software develoeprs, progarmmers, project mangers
+- captures sofwater organization & management from dev perspective
+- show how source code is broken down into manageable modules that can be implemented by individual dev
+- package, componenet diagram
+
+4. Physical View:
+- system engineers, deployment teams
+- depicts physical hardware topology & deployment infrastructure
+- maps software components onto physical processing nodes, servers, netowrks & exeution environments
+- deployment diagram, network topology
+
+5. Scenario:
+- all stakeholders
+- selected set of critical use case illustrating ened to end interaections between object & processes
+- validates architectural design against business requiremtns
+- use case digram
