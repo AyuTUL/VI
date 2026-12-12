@@ -1,0 +1,94 @@
+3.
+Issues in implementation with solution:
+1. bugs & logic errors:
+- syntax faults/algorithm failure scausing crashes/data corruption
+- implement automated unit testing, static code analysis, pair programming, software inspections
+
+2. compatability issues:
+- hardware, os upgrades, 3rd party API changes breaking software execution
+- decouple modules via standard interfaces, isolate nvironemtns using containerization & run automated cross platform continuous integration builds
+
+3. security vulnerabilities:
+- insecure coding exposing apps to SQL injection, buffer overflow, unauthorized access
+- apply strict input validation, RBAC, data encryption, automated security vulnerability scanners
+
+4. performance bottlenecks:
+- inefficient memory utilization, sub optimal db queries causing latency
+- refactor code, optimize algorithms, implenet data caching, run performance/stress testing
+
+5. maintenance & scalability issues:
+- monolithic spaghetti code that is costly to modify & scale
+- enforce OOD princples and apply GoF design patterns
+
+
+
+2.
+Software Reuse: FIG
+- building new software by incorporating existing code assets rather than writing everything from scratch
+
+Levels: AOCS
+1. Abstraction: reusing conceptual architectural styles like MVC, layered & design pattherns without copying code directly
+
+2. Object: Reusing functions & classes directly from standard language libraries like JavaMail API, Python Pandas
+
+3. Component: reusing collection of objects integrated into frameworks like UI component frameworks
+
+4. System: Reusign entire COTS Commercial Off-The-Self app systems through config & customization
+
+Host-Target Development:
+- sofwatre dev methodology that distinguishes writing/compioling software in one host environment & physical platform where executable software runs in target system
+
+Host System: powerful dev workstation equipped with IDE, compilers, emulators & test harness
+Target System: physical deployment device like embedded microcontrollers, IoT which features different CPU architecture & constrained memory/processing resources
+
+Eg: developing android app using android studio in windows PC & deploying binary on ARM based smarptphone
+
+
+
+3.
+Drawbacks of software reuse:
+- high maintenance & support costs: due to 3rd party components not being complete
+- lack of control over evolution: reliant on external vendor APIs
+- integration & interface overhead: integrating 3rd party compoennets requires extra code
+- inevitable requiremet compromises: COTS software cant be exactly modified
+- component discovery & evaluation overhead: searching in external repo
+
+
+
+7.
+Design Patterns:
+- general reusable template/solution to commonly occurring sofwatre design problem in given context
+- not finished piece of code that can be directly psatd into app but provides structural/behavorial bluwprint explaining to solve recurring design challenge
+
+Roles in OOD:
+- speeds up development: field tested design templates
+- improves code readability & maintainability: shared disgn vocab among developers
+- promotes decoupling & flexibility: key OOD principles
+- enables large scale reuse: design reuse at abstrction level
+
+GoF Gang of Four:
+- foundation of modern design patterns was codified in 1994 by Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides
+- 23 classic design patterns divided into 3 categories
+
+Categories: CBS
+1. Creational: controls object instatiation mechanism to islate creation logic
+2. Structural: assembles obejcts & classes into larger, flexible structres using inheritance & interfaces
+3. Behavorial: manages object communication, interaction timelines, responsibility assignments
+
+ABFPS Abstract Factory, Builder, Factory Method, Prototype, Singleton 
+ABCDFFP Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy
+CCIIMMSSOTV Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor
+
+
+
+9.
+Open Source Development:
+- software engineering approach where app's source code is made publicly available for inspection, modification & enhancement by global community of devs
+- although poen source code is freely accessible, original authors retain legal copyright
+
+Open Source Licenses:
+1. GNU GPL General Public License: reciprocal license rquriring any software using GPL components to be published fully as open source code
+
+2. GNU LGPL Lesser General Public License: variant license allowing proprietary software to link to open source LGPL libraries without opning propeitary app source but cahgnes to LGPL libraries itself must be open source
+
+3. BSD Berkley Standard Distribution / MIT License: non reciprocal license allowing devs to integrate open source code into close source, propeitary commercial products requing only original author copyright attribution

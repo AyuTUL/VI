@@ -1,0 +1,68 @@
+1.
+Plan Driven Development:
+- software process is thoroughly planned in advanced, progress is measured agsint this baseline plan
+- requirments, architecture, diesgn are finalzed before implemeantion begins
+
+Agile Development:
+- iterative, incremental method where requiments evolve through continuous collaboration between self organizing, cross functional teams
+- rapid delivery of working sofwatre, minimal engineering overhead, flixiblity in responding to change
+
+principles: IMCPE
+- customer involvement: customers work closely with develoeprs throughout process to evaluate increaments and prioritize features
+- incremental delivery: sofwatre is built and delivered in small functional increments
+- people not process: team skills and informal comms are valued over prescriptive rigid process
+- embrace change: expects and accommodates requiment changes at any phase
+- maintain simplicity: focus on simplicity in both software code and dev process
+
+
+
+XP Extreme Programming: FIG
+- agile software development method that pushes beneficial elemnts of traditional SE to extreme levels
+- improve software quality & responsiveness to chaning cutoemr rqeuiremtns 
+- frequent releases in short devcycles
+
+Core Values:
+-communication
+-simplicity
+-feedback
+-courage
+-respect
+
+Practices:
+1. Continous Planning: bi weekly to adap to changing requirmetns
+2. Small Releases: frequent & small release of working software for early feedback
+3. TDD: writing test before writing code for metting reqquirements
+4. Pair Programming: one writes code, other reviews & feedback
+5. Continuous Integration: changes by different devs in single codebase
+6. Refactoring: improving code without changing its behavior
+
+
+Scrum:
+- itertative incremental agile framework to mange doftware proejcts in dynamic rapidly chanign environment
+- oringates from rugby referring to how game restarts after minor infraction, symobliing team working closely together in intensive, interdfependent manner to advqacn eruct
+
+Roles:
+1. Product Owner:
+- maximize overall business value of prudct & mange product backlog
+- requirement prioritization
+
+2. Dev Team:
+- deliver releasable increament of done sofwatre at end of each sprint
+- 3-9 peofessionals, self organizing, collective accoubtablity
+
+3. Scrum Master:
+- ensure scrum theory, percits are properly enacted
+- servant leader
+- clearing operational roadblcoks, facilitating events
+
+Scrum Artifacts:
+1. Prduct Backlog: ordered list of all features that constitie future changes to product, never complete, evolves conitnusly
+2. Sprint Backlog: set of product backlog selected for current sprint ocmined with pla nfor delivering product increamnt &  achieving sprint goal
+3. Increment: sum of all backlog items compelted during a sprint, combined with value of increment coplemnt in previous sprints, must meet definition of one
+
+Events:
+1. Sprint: fixed time during which usable tested increment is produced
+2. Sprint PLanning Meeting: collaborative sessions where scrum team foreast functionality to be built duing sprint, product ownser presents backlog tems, dev team selcets items to ocmp[lete
+3. Daily Scrum: 15 min daily meeting for devteam to sync actions & plan for next 24 hours
+4. Sprint Review: held at end of sprint to inspect newly built increment, adapt backlog
+5. Sprint Retrospective: intermal team inspection emtting after Review
