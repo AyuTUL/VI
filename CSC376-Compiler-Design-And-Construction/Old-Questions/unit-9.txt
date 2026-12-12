@@ -1,0 +1,179 @@
+1.
+Basic Block:
+- sequence of intermediate code where flow control enters through single entry point & leaves through single exit point without jumps/branches in between
+
+Algorithm:
+- identify leaders
+- leaders:
+	- 1st line of code
+	- address of conditional, unconditional jump
+	- immediate next line of jump
+- make basic block from leader to line before next leader
+
+
+CFG Controll Flow Graph:
+- directed graph G=(V,E) where:
+	V: Nodes, represents basic blocks B1 B2... Bn
+	E: Directed Edges, represent valid control flow transition between basic blocks
+
+
+
+3.
+Code Optimization:
+- synthesis phase that improves intermediate code by making it consume fewere resoruces that results in faster running machine code
+- end of dev stage as it reduces readability & adds code used to increase performance
+
+Need:
+- high level languages generate redundant intermediate code constructs
+- program runs faster and uses less memeory while maintaining functional equivalence
+- manual code optimization is tedious
+- reusability
+
+Criteria:
+- must not change output of prgam for any valid input
+- noticeably reduc execution time, CPU instruction cont, memory footprint
+- reasonable compile time relative to performance gain achieved
+
+
+Basic Optimization Techniques:
+I. Machine Independent:
+- program transformation that improve target coded without taking any properties of target machine into consideration
+
+A. Constant Folding:
+- expressions that contain operands having constant values at compile time are evaluated
+- expression are erplaced woth respective results
+
+EG: 
+c=2 * (22/7) * r
+- 22/7 is evaluated at compile time & replaced with 3.14
+
+B. Constant Propagation:
+- replace variable with assigned constant value during compilation
+- value of variable mustn't alter in between
+
+EG: 
+pi = 3.14
+r = 10
+a = pi * r * r
+- substitute varaibles pi & r at compile time
+- evaluates 3.14 * 10 * 10
+- a is replaced by result 314
+
+C. Redundant Code Elimination:
+- removes unnecessary/unreachable code
+
+EG:
+x = y + z
+a = 2 + y + b + z
+- after removal, a = 2 + x + b
+
+D. Variable Propagration:
+- use of one variable instead of another
+
+EG:
+x = r
+A = pi * x * x
+- after, A = pi * r * r
+
+E. Strenght Reduction:
+- reduce strength of expressions by replacing epensive operators with simpler ones
+
+EG:
+replace b = a * 2 with b = a + a
+- * has higher cost than +
+
+F. Loop Optimization:
+- increasing execution speed & reducing overheads associated with loop
+
+a. Code Motion/Frequency Reduction:
+- moves code outside loop
+
+EG:
+while (i<5000)
+	x = I * sin A * cos A
+
+t = sin A * cos A
+while (i<5000)
+	x = I * t
+
+b. Loop Jamming/Fusion:
+- several loops are merged into one
+
+EG:
+for I = 1 to n
+	for j = 1 to m
+		a[I,j] = 10
+
+for I = 1 to n*m
+	a[i] = 10
+
+c. Loop Unrolling:
+- reducing no. of jumps/test by writing code 2 times
+
+EG:
+while (i<=100)
+	a[i] = b[i]
+	i++
+
+while (i<=50)
+	a[i] = b[i]
+	i++
+	a[i] = b[i]
+	i++
+
+II. Machine Dependent:
+- based on register allocation & utilization of special machine code squences
+- done after target code has been generated & transformed according to target machine architecture
+
+A. Peephole Optimization:
+- improve performance of target program by examining short sliding window of target instructions called peephole & replacing inefficient sequence with shorter/faster equivalents
+
+a. Redundant Load & Store Elimination
+- eliminate redundancy
+
+y = x + 5			y = x + 5
+I = y				I = y
+z = I				w = y * 3
+w = z * 3
+
+b. Flow of Control Optimization:
+
+1. Dead code elimination:
+- eliminate dead code (unreachable/unexcutable)
+
+I = 0				I = 0
+if i==1
+	a = x + 5
+
+2. Avoid jump on jump:
+- remove unnecessary jumps 
+
+goto L1				goto L2
+L1: goto L2			L1: goto L2
+
+3. Algebraic simplification:
+- remove x = x + 0 or x = x * 1
+
+4. Machine idioms:
+- replace target instructions by equivalent machine instructions
+- auto increment/decrement addressing modes
+
+5. Strength reduction:
+- replace expensive operators with simpler ones
+- replace * by +
+
+
+
+5.
+Factors affecting target code generator design:
+- IIR input intermediate representation: form of input 3AC Quadruples, DAG Bytecode determines how easily target instrcuitns can be selected
+
+- target machine architecture: instruction set architecture RISC vs CISC addressing modes, no. of register & pipelining constraints
+
+- instruction selection: choosing appropriate efficient machine instraunction while avoiding low efficient combinations
+
+- register allocation & assignment:
+	allocation: selecting which variables to keep in CPU registers
+	assignment: picking specific physical register for each variable
+
+- evaluation order: choosing order of expression evaluation to minimize required temporary registers
