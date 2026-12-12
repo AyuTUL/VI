@@ -1,0 +1,131 @@
+1.
+Symbol Table:
+- foundational data structure maintained by compiler to record info about various identifiers appearing in source program
+- allows compiler to quickly lookup identifier records & store/retirve attributes during transalation
+
+Entites stored in symbol table: VPCLUD
+1. Variables: local & global variables declared in program
+2. Procedures & Functions: subroutine names, parameter lists & return types
+3. Defined Cosntants & Literals: named constants like #define or const values
+4. Labels: jump targets for control flwo statements like L1 L2
+5. User defined structures: struct, union, class or record field defintions
+6. Compiler generated temporaries: temporary varaibles created during ICG like t1 t2
+
+Info stored per identifier: NTCLOS
+1. Name:
+- identifier string itself like dist, sum
+- stored either directly in table or as pointer to string table
+
+2. Type & Category: 
+- category distinguishes whether symbol is variable, procedure, function, constant, label or structure
+- data type specifies primitive types like int or composite types like array, pointer, record
+
+3. Location/Memory Offset:
+- relative offset/memory address allocated ofr identifier within run time data segment/stack frame
+
+4. Other Attributes:
+- arrays: number of dimensions, lower/upper index bounds, element data type
+- functions: number of parameters, parameter passing mechanism, parameter types, return value type
+- structures: field names, field types, internal structure offsets
+
+5. Scope:
+- identifies specific region of program where symbol definition is valid like global, local, nested
+
+
+
+2.
+Symbol table interaction:
+- central sub phase component that interacts with both analysis and synthesis phases of compilation
+
+1. Lexical analysis:
+- when scanner reads character stream & identifies new identifier token, it checks if lexeme already exists in symbol table
+- if identifier not found, new entry is created
+
+2. Syntax analysis:
+- parser retrieves token stream info & builds parse tree
+- verifies structural placement & enters grammatical attributes like variable categoris/procedure defintions into symbol table
+
+3. Semantic analysis:
+- checkes whether programming language constructs conform to semantic rules & type constraints
+- queries symbol table to retrieve declared variable types, type checking, semantic vilations like undeclared variables or duplicate declaration in same scope
+
+4. Intermediate code generation:
+- translates parse tree into machine independent intermediate code like 3AC
+- generates temporary variables like t1 t2 & registers them in symbol table to hold intermediate evaluation results
+
+5. Code optimization:
+- analyzes & transofrms intermediate code to improve execution speed & reduce memory consumption
+- uses symbol table data to track variable usage, identify dead varabiles, reuse temporary storage locations across exaction paths
+
+6. Code generation:
+- translates optimized intermediate code into physical target assembly or machine instructions
+- uses symbol table entries to determine data type sizes & assign physical memory lcoatrions, stac koffsets or CPU register to varaibles 
+
+
+
+3.
+Need of symbol table:
+- semantic analysis & type checking: whether operations applied to identifiers are valid
+- memory allocation in code generation: assigning correct memory offsets
+- error detection & recovery: detect undeclared or redelcarewd varablies in same scope
+- variable reuse during optimization: whose liveness ranges dont overlap
+
+
+
+4.
+Operations on symbol table:
+1. Insert:
+- addes new identifier along with its basic attributes into symbol table when new declaration is identified
+- during lexical & syntax analysis when new variable, function or label declaration is scanned
+
+2. Lookup:
+- searches symbol table for target identifier name to determine if its exists & retrieve associated attribute record pointer
+- used in all phases, returns pointer to record if found else null if undeclared
+
+3. Modify:
+- update attribute details for existing symbol entry inserted previously
+- used when compelte symbol info isn't available at moment of initial insertion
+
+4. Delete:
+- removes identifier enrty from symbol talbe
+- when control exits local block, removes all local symbols defined inside that block to free memory & prevent out of scope variable access
+
+
+
+5. FIG hamrocsit
+Data structures for implementing symbol table:
+1. Linear List/Unordered:
+- array/linked list of entries added sequentially in arrival order
+- insertion time is O(1)
+- lookup time is O(n) using linear search
+- deletion time is O(n)
+- min space overhead (simple array/linked list)
+- extremely simple
+- used for small compilers
+
+2. Ordered List:
+- array kept sorted alphabetically by identifier name
+- insertion time is O(n) for sorting
+- lookup time is O(log n) using binary search
+- deletion time is O(n)
+- minimum space overhead (array allocation)
+- simple
+- small symbol tables
+
+3. Binary Search Tree:
+- nodes arranged as tree based on string comparison
+- insertion time is O(log n) average, O(n) worst
+- lookup time is O(log n) using AVL self balancing tree
+- deletion time is O(log n) average
+- moderate space overhead (left & right child pointers)
+- moderate to high due to tree balancing
+- used for medium sized programs
+
+4. Hast Table/Chaining:
+- array of buckets mapping identifier names via hash function
+- insertion time is O(1) average, O(n) worst
+- lookup time is O(1) average due to direct bucket access
+- deletion time is O(1) average
+- high space overhead (bucket array & linked list pointers for collisions)
+- moderate due to hash function & collision handling
+- used for production compilers like C C++ JAva compilers
