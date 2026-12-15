@@ -1,38 +1,96 @@
-data warehousing: FIG SeTlT
-- centralized repository to extract, transform and load integrated, historical, subject oriented and non volatile operational data from disparate sources to support ONline Analytical Sources OLAP and decision support system
+2.
+NDW National Data Warehouse:
+- large scale, centralized data warehouse designed to integrate, store & organize historicaol administrative & statistical data collected across multiple central ministries, state/provincial governments, local bodies & public institutions
+- in 1999, govt of India mandated creation of NDW Official Statistics under the Central Statistical Orgazniation to consolidate disparate statistical dat aacross all central ministries & states
 
-data mining: FIG PPAMVI
-- discovering hiddien predictive patterns, trends, correlations and anomlaies from large datasets using machine learning, statistics and database techniques
+Characteristics: SINT
+1. Subject Oriented: organized around national subjects like population, health, economy
+2. Integrated: comining heterogenous departmental data under unified definitons
+3. Time-variant: preserving historical records for longitudinal tracking
+4. Non-volatile
 
-applications:
-- planning:
-	- predictive modling and forecasting
-	- service egap identification
-	- disaster risk planning
-- commerce and trade:
-	- trade trend analysis and revenue forcasting
-	- anomaly and fraud detection
-	- world price monitoring
-- rural development sector;
-	- socioeconomic clustering
-	- project monitoring and impact assessment
+NDW for good governance:
+1. Evidence based national policy formulation:
+- replaces subjective setimates with trusted, leaned, historical data, enabling planners to formulate realistic 5 year development plans & budget allocations
 
-2. **Discuss the role of Smart Nagarpalika initiative in promoting e-governance at the local level in Nepal. What lessons can Nepal learn from the Bhoomi project in land records management?** *(Model Set)*[11]
-3. **Explain the uses of data warehousing and data mining in health, education and the rural development.** *(2078)*[103]
-4. **How can we use human resource management software to support E-Government? Explain.** *(2078)*[62][116]
-5. **Explain the components of data warehouse. What are the applications of data mining in eGovernance in the context of Nepal?** *(2076)*[102]
+2. Cross sectoral data integration:
+- eliminiates departmental info silos by linking demographic with health indicators, educational attainment & poverty elvels to evaluate overall human development
 
-### Short Answer Questions (5 Marks)
+3. Cost reduction & resource optimization:
+- reduces duplicate data collection exercises across individual ministries, significantly cutting computrational & administrative expenses
 
-1. **How can we use data warehousing and data mining concepts in agriculture and rural development?** *(2082)*[103]
-2. **Explain the concept of National Data Warehouses. How do they facilitate better governance?** *(2082)*[122]
-3. **Discuss how data warehousing and data mining is used in census data.** *(2081)*[125]
-4. **Explain the uses of data warehousing and data mining in agriculture.** *(2079)*[120]
-5. **How can you develop the rural area through e-governance?** *(2076)*[103][113]
-6. **What are the main contents needed for human resource management software? Explain.** *(2076)*[62][116]
-7. **Short Note: Data centers.** *(2082)*[63]
-8. **Short Note: E-governance implementation in land reform.** *(2079)*[108]
-9. **Short Note: IT in judiciary.** *(2078, 2076)*[133]
-10. **Short Note: E-Payment.** *(2076)*[61][77]
+4. Enhanced transparency & strategic dashboards:
+- supports centralized executive dashboards & GIS based reporting, giving policy makesrs an integrated view of ntional development progress
 
----
+
+
+1. 3. 4. 
+Data warehousing & data mining applications
+1. Planning:
+- central planning agencies use data warehouse to store multi sectoral data sets like population growth, energy comnsupmtion, road networks, educational capacity
+- data mining techniques predict demographic trens, urban epxnasion, infrastructure requiements
+- national planning bodies in Nepal utlize integrated census & infrastructure data tp fprecas where new regional hospitals, schoolsm power grid extensions will be required across Nepal's provinces
+
+2. Commerce:
+- trade & revenue agencies build warehouses consolidating import/export logs, custom tariffs, product categories & trader profiles
+- data mining algorithms apply time series models to forecast customs revenue, analyze trade flow trends, perform anomaly dection to flag undervaluation/tax evasion
+- deployed systems like ASYCUDA World at border checkpoints collect trade data, storing this in warehouse allows Department of Customs to detect abnormal shipment valuation patterns & predict seasonal customs revenue
+
+3. Rural development:
+- warehouses integrate Below Poverty Line (BPL) household surveys, rural electrification logs, & drinking water availability records
+- clustering algorithms group geographical wards based on deficit indicators
+- municipal portals & local government databases compile ward-level socioeconomic profiles, mining this data allows local bodies to identify remote wards lacking paved road connectivity or piped water, ensuring targeted budget allocation under local development plans
+
+4. Census data
+- stores multi-decennial census records, household attributes, and village abstract statistics in OLAP-enabled historical repository
+- ntegrates spatial & administrative boundary mappings with demographic indicators to allow multi-level reporting across national, provincial, district, and municipal tiers
+- groups municipal wards according to living standards, literacy levels, employment indices
+- identifies internal population shifts & dependency ratios
+- predicts future population density to guide long-term planning for health centers, schools, roads
+
+5. Agriculture:
+- combines district wise agriculatural production statistics, cultivated land areas, crop yields, weather indicators into central data warehouse
+- enables decision makers to query historical yields trends against rainfall & irrigation avaialibity across different administrative regions
+- applies regression & time series mining model to historicalranfall, soil moisture, fertilizer application data to forecast upcoming seasonal crop yields
+- analyzes historical climate & pest logs to predict drought, flood & crop disease risks, enabling timely agricultural extension interventinos
+
+6. Prices of essential commodities:
+- integrates district level market price feeds into central repository
+- maintsins historical rpice records to generate consumer price indices CPI & regional market monitoring reports
+- uses time series models combined with external variables like rainfall metrics, fuel transport csots, inflation rates to forecast future commodity prices
+- identifies unnatural/abrupt price spikes across specific market hubs, alerting regualtros to investigate illegal hoarding, supply chain botteleecks, market manipulation
+
+7. Health:
+- integrates health data from hospitals, primary health posts, disease surveillance programs, immunization logs, & medicine inventories into a unified Health Information System (HIS)
+- dentifies unusual cluster increases in communicable disease cases (e.g., malaria, dengue) to trigger rapid public health containment
+- analyzes health insurance claims to identify irregular billing patterns & medical insurance fraud
+- predicts hospital bed, vaccine, & medicine inventory requirements while identifying clinical best practices
+
+8. Education:
+- onsolidates survey records (e.g., the All India Educational Survey dataset of \~3GB), student enrollment figures, examination results, dropout rates, school infrastructure metrics into an analytical repository
+- identifies behavioral, demographic patterns associated with high dropout rates, allowing educational authorities to deploy targeted intervention programs
+- clusters schools based on infrastructure, student-teacher ratios to forecast classroom, laboratory, and teacher staffing needs
+
+5.
+Data Warehouse:
+- central repository of electronically stored data gathered from hereogenous operational systems, designed specifically for reporting, analytical quereies & desicions support
+
+Characteristics: SINT
+1. Subject oriented: privdes useful data about subject
+2. Time variant: different data present in warehouse provides info for specific period
+3. Integrated: built by jokining data from heterogenous sources
+4. Non volatile: once data is entered, it is permanent & cant be changed
+
+
+Data Mining:
+- analyzing large datasets from different perspectives to extract hidden predictive patterns, correlations, trends & actionable knowledge using ML, statistics & database algorithms
+
+
+Warehouse						Mining
+- data is stored periodically				- data is analyzed regularly
+- storing, organizing integrated historical data for	- discovering hidden patterns, trends, 
+reporting						predictions
+- operational db, flat files, transaction logs		- multidimensional datsets stored in warehouse
+- OLAP cubes, analytical views, structured reports	- predictive models, clsuters, classification, 							anomalies
+- engineers, DBAs, system architects			- business analysts, statisticians, policy
+							decision makers

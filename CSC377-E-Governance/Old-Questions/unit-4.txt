@@ -1,35 +1,255 @@
+1.
+Cyber Law:
+- provides legal framework to regulate cyberspace, govern electronic interactions, protect digital assets, punish cyber crimes & enforce trust between citizens & government
+
+
+Need:
+1. providing legal status to digital identities & frameworks:
+- public administration cant function online unless electronic signatures, digital contracts carry same legal weight as physical paper documents & handwritten signatures
+- legal sanction to PKI Public Key Infrastructure, assymetric key cryptography, digital certificates issued by CA Certificate Authorities
+- validates digtal transactions across G2C G2B G2G channels
+
+2. protection of individual privacy & personal data:
+- regulates collection, processing, storage & transmission of citizen sensitive personal records
+- madnate that public agencies provide Notice, Choice, Onward transfer & Security when gathering citizen data
+
+3. protection of public order, decency & infrastructure defense
+- defines legal penalites for cyber offense including defacing govt web portals, hacking, db manipiulation, unauthorized access, malware distribution & idewntity theft
+- enforces statutes against transmitting lascivious material, child pornography, content inciting terrorism & communcal violence online
+
+
+Significance in Nepal: governed by Electronic Transactions Act 2063
+1. legitimizing digital public services:
+- grants legal validity to electronic documents, e paments, online submissions used across systems like NID, ASYCUDA World, online drieving license portasls, municipal e-BPS
+
+2. eastablishing certifying authorites:
+- establishes office of Controlelr of Certifying Authorities CCA to issue & regulate digital signature certifactes in Nepal
+
+3.  protection of government digital infrastructure:
+- formuilate strict legal provsiiosn & imprisonment penalties for unauthorized hacking, data heft, disrupotion of critical govt servers like GIDC Government Integrated Data Center
+
+4. adjudication mechanisms:
+- sets up specialized IT Tribunals & appellate courts in Nepal to sresolve digital property disputers, financial farud & cyber crimes
+
+
+
+3.
 Security Management Model: FIG
-- generic description of what org should do to provide secure environment for itself
+- provides generaic, strucutured description of how govt organization should systematically manage & protect its digital environment
+- rather than trating security as islated feature, this model manges security systematically across 3 operational tiers
 
-1. User Level: regulates who enters system and what actions they can perform
+1. User Level: IAI
+A. identity management: generates unique digital credentilas liek usernames, passwords, customer identification numbers for all legitimate internal & external users
 
-- identity management:
-	- issues unique digital credentials liek ussernme and paswords to legal users to establish verified digital identities
+B. access management system: verifies & matchces user crededntials provided in identity level agsinst access control lsits to ensure user is authentic, authorized individual
 
-- access management:
-	- match presented credential against registries to authenticates users
-		- level 0: basic registration with username password
-		- level 1: username password combined wuth OTP token and UID card number
-		- level 2: hardware/software token combined with PIN
-		- level 3: biometric authentication like fingerprint, iris scan
+C. Interaction management system: enforces confidentiality, data integrity, non repudiation using security tools like PKI, digital tokens, signatures
 
-- interaction management:
-	- integrity, confidentialiy, non repudation using PKI, gigtal signatures, hardware tokens and asymmtetric key crypto
+2. Tranport Level:
+- protects data in transit across LAN WAN & public internet
 
-2. Transport Level: protects data in transit across internal and public internet channels
+A. secure communication system: implemtsn secure tunneling protocls, SSL/TLS VPN
 
-- secure communication system:
-	- VPN and isolated network channels to secure data transfer between governemtn agencies and remote users
+B. cryptographic systems: applies symmetric & assymetric ke encryption algoiothms to safeguard data streams against packet sniffing & man in the middle attacks
 
-- cryptographic system:
-	- encryption protocls like SSL TLS to encrypt data payloads, preveting eavesdropping and packet sniffing
+3. ICT Assests Level:
+- protects physical harwadre, data centers, enterprise servers, database
 
-3. ICT Assets Level: protect central servers, hardware, databases, network equipment using physical and electronic defenses
+A. physical security:
+- protects data agsint physical destruction, theft & environmental disasters
+- includes biometric controlled entry gates, dust proff server rooms, automated fire suppression systems, CCTV monitoring, off site automated data backups
 
-- physical security: 
-	- secures physical data centers against unauthorized physical entry and envirometnal hazards through biometric acesss 	controls, dust prrof enclosures, CCTV surveliiance
+B. electronic security:
+- safeguards sytem against digital threats & malicious attacks
+	- antivirus system: protects servers against virueses, worms, spyware, Trojan horses
+	- firewalls: hardware/software barriers like packet filetrs, app gatewayts, proxy servers 	placed between public networks & internal file servers to block unauthorized traffic
 
-- electronic security:
-	- proitets against digital threats
-		- anti virus system: defends servers agsinst virurs, worms and trojon horse that corrupt storage, disrupt 		operations
-		- enterprise friewalls: harwadre/software security gateways that separate secure private intranets from 		untrusted public networks
+
+
+4.
+E Governance Security Architecture: FIG
+- high level strategic framework taht defines overarching sercurity goals of e governance prgoarm & specifies technical & procedural safeguards required across evey level of administrative hierarchy
+
+Pillars:
+1. Providing legal status to digital transactions:
+- establishes staturoty backing for digital identities, e contractsm online financial trnsactions across G2C G2B G2G channels
+
+2. Protection of individual privacy:
+- enforces strict data handling standards to protect persobal citizen records against unauthorized disclosure/ commercial exploitation
+
+3. Protection of public order & decency:
+- prevents misuse of high speed govt netowrks for spreading terrorism, pornogrphy, hate speech or communal violence
+
+
+
+
+Security Reference Architecture Framework: FIG
+- derived & designed to use security measure across entire government ICT security domain
+
+Architecture Layers: NAPDPP
+1. Network Security: 
+- NAC, IDS/IPS, enterprise firewalls, VPN gateways
+
+2. Application Security: 
+- use of software, hardware, procedural methods to protect apps from external threats
+- app level authentication, RBAC, input validation, code scanning
+
+3. Personnel/User Security:
+- authentication mechanism for verification of user identity
+- MFA, biometric verification, PKI user tokens, security awareness training
+
+4. Data Security:
+- protect data from corruption & unauthorized access for data privacy
+- data classification schemes, db encryption, automated db monitoring
+
+5. Platform/Host Security:
+- security mechianism on servers, workstaions, os
+- os hardening, automated patch mgmt, antivirus, SSL/TLS certificate mgmt.
+
+6. Physical Security: 
+- mechanism to restrictr physical access by unauthorized personael
+- biometric access cards, smart locks, environmental contrls, surveliiance
+
+Cross Pillar Services: IBTIM
+1. Incident Response & Auditing: manage security breaches & maintain comprehensive audit logs
+2. Business Continuity & Disaster Recovery: system recovery following attacks/disasters
+3. Threat & Vulnerability Management: continuous vulnerability scanning & patch deployment
+4. ICT Asset Management: tracks all hardware, software, network assets throughtout lifecycle
+5. Measurement & Reporting: generate security compliance reporting, system health checks for executives
+
+
+
+5.
+Challenges to E Governance Security:
+1. Technical: MPDWE
+A. Malware & Ransomware: viruses, worms, ransomware encrypt govt db & demand ransom payments
+B. Phishing & Social Engineering: deceptive emails designed to steal administrator credentials/citizen identities
+C. DDos: flooding public web portals with artificial traffic to crash online govt services
+D. Website Defacement & Hacking: unauthorized alterations of govt website to display propaganda/exploit vulnerabilities
+E. Legacy Integration: legacy mainframe integrated with modern cloud services & mobile apps, security blind spots
+
+2. Non Technical: CLI
+A. Insider Threats: intential (corrupt employees) or accidental (click phishing link)
+B. Lack of Awareness:
+C. Compliance Rules: difficult to navigate through rapidly changing compliance frameworks like acts, signature rules across disparate municipal & national bodies
+D. Data Privacy Risk: db misconfiguration leads to data breaches exposing citizen data causing identity theft
+
+
+
+6.
+Approaches to E Governance Security: RACES
+1. Risk Assessment & Management:
+- conducting regular vulnerabilities scans & risk audits to evaluate potential threats across hardware, software & workflows allowing adminstrators to prioritize mitigation controls
+
+2. Security by Design: embedding security measures like encryption, input sanitation, access controls directly intop sofwtware architecture during intial design phase rather than patching systems after deployment
+
+3. Access Control & Authentication Services:
+- enforces strict RBAC to grant permissions based on official duties
+- implemnts multi tier authentication:
+	Level 0: username/password
+	Level 1: OTP
+	Level 2: hardware/software tokens
+	Level 3: biometric authentication
+
+4. Continuous Monitoring & Incident Response:
+- deploying SOC Security Operations Center tools, host based IDS, automated logging to detect anomalies in real time & execute incident response plans
+
+5. Education & Human Capacity Building:
+- conducting continuous cybersecurity awareness training for civil servants & citizens to prevent social engineering, phishing, insider threats
+
+
+
+
+7.
+Security Standards:
+- agreed upon sets of technical guidelines, control frameworks, operational best practices established to ensure CIA of information assests
+
+1. Evolution of Primary ISO Standards
+- original benchmark for ISMS Information Security Management Systems ISMS was BS 7799 adopted internationally as ISO 17799
+- in October 2005, updated to modern ISO/IEC 27001 standard
+
+2. NIST Cybersecurity Framework:
+- developed by NIST National Institure of Standards & Technology organizing control across 5 functions: Identify, Protect, Detect, Respond, Recover
+
+3. Domain Specific Standards:
+- PCI DDS: Payment Card Industry Data Security Standard for online payment gateway
+- HIPAA: Health Insurance Portability & Accountability Act for protecting digital health records
+- GDPR: General Data Protection Regulation enforcing personal data privacy rights
+
+Need: PEPCAM
+- protecting sensitive data
+- ensuring service delivery
+- maintaining public trust
+- preventing financial losses
+- compliance with regulations
+- addressing complexity of systems
+
+
+
+Access Control Model: DRRAM
+- ensures only authorized individuals have access to govt resources & info
+
+1. RBAC Role Based Access Control:
+- assigns permissions to user based on roles in org
+- users can access only those resources necessary for designated roles
+
+2. ABAC Attribute Based Access Control:
+- flexible
+- attributes like user roles, department, time of access, location are considered when making access control deicsions
+
+3. MAC Mandatory Access Control:
+- strict
+- users & resources are assigned sensitivity labels like confidential, secret, top secret
+- access is ganted/denied based on predefined security policies
+
+4. DAC Discretionary Access Control:
+- flexible
+- resource owners hav discretion to control access to resources
+- owners can grant/revoke permissions as need, providing greater autonomy but careful mananagemnt of access rights
+
+5. RBAC Rule Based Access Control:
+- rules/policies to govern access descisions based on factors like user & resource attributes
+
+
+NIST Control Model:
+- cybersecurity framework that provides comprehensive set of guidelines, best practices & controls for managing & improving cybersecurity posture within org
+
+Functions: IPDRR
+1. Identify: regular risk assessment to identify, prioritize & mitigate cybersecurity risks
+2. Protect: enforce access controls to ensure only authorized users can access sensitive resources
+3. Detect: monitoring/detection mechanism to identify/respond to syberscurity incidents in timely manner
+4. Respond: develop incident response plans to respond/recover from cybersecurity incidents
+5. Recover: maintain continuity of operations & disaster recovery plans following cybversecurity incidents
+
+
+
+Technical Models:
+1. BLP Bell-LaPadula Model:
+- enforcing confidentiality policies in multi level security environments
+- defines hierarchical security levels for both users & resources
+- top secret, secret, confidential, unclassified
+- simple security property: no read up, subject cant read data at higher level
+- star property: no write down, subject cant write data intp lower level
+- * property: subject with same security level cant interfere with access to objects
+
+2. Biba Model:
+- integrity rather than confidentiality
+- defines hierarchical security levels for both users & resources
+- low, medium, high
+- simple integrity property: no read down, subject cant read data from lower level
+- star property: no write up, subject cant write data at higher level
+- concurrency protocol: subjects with same integrity level cant modify objects
+
+3. Clark-Wilson Model:
+- integrity, data consistency, correctness
+- access control triple to regulatre access & operations:
+	- CDI Constrained Data Item: data items are subject to integrity constraints & can only be modified through 	authorized transactions
+	- TP Transaction Procedure: programs that manipulate CDIs to ensure integrity
+	- IVP Integrity Verificatoin Procedure: procedures that verify integrity of transactions & data manipulation 	performed by TPs
+- prevents frauds by requiring multiple parties to collabrorate for certain poerations
+- only TPs & IVPs are used, preventing unauthorized modifications to data
+- auditability by maintaining detailed audit trail of all transactions & data manipulations
+
+4. Chinese Wall Model/Brewer & Nash Model:
+- address conflict of interest in access control policies in commercial environment
+- 

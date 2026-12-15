@@ -1,0 +1,88 @@
+1.
+Type: 
+- set of values together with set of valid operations that can be performed on them
+
+Type Checking: 
+- verification process carried out by semantic analyzer o check that each operation in program receives appropriate no. of arguments of appropriate type in paporpriate oder
+- verify that operations performed on a value are permissible under language specification
+
+Type System: FIG
+- formal set of ruiles that define data categories (type) & assigns trpes to programming language constructs (variables, expressions, functions) to specify which operations are valid for which types
+
+Need of Type Checking:
+1. preventing run time type error:
+- identifies illeagal operations at compile time before program execution
+- type error occurs when opration is performed on opearnds that dont support it
+
+2. guarantee soundness:
+- sound type system eleiminates runtime type errors, preveting memory erros like reading from invalid pointers & violations of abstreaction boundaries
+
+3. guiding code generation:
+- compiler uses type info to select appropriate target machine instrctutions & to allocate memory offsets
+
+
+
+2.
+Static Checking:
+- compile time verification performed by compiler's semantic analyzer to ensure sourc eprogarm strictly adheres to semantic conditions & staic osntraints of programming language
+
+Categories: TFUN
+1. Type Checks:
+- verifies operatos receives compatible operands & function calls receive apramters matching declared signature
+- eg: ensuring index expression of arrya is int data type
+
+2. Flow of Control Checks:
+- ensures statements causing flow of control to leave a construct having valid ddestination where control can be transferred
+- eg: break must be enclosed in enclosing loop
+
+3. Uniqueness Checks:
+- verifies entity is defined exactl once within its scope context where language specification requires uniqueness
+- eg: duplicate varaibles, parameters, structs/swtich cases
+
+4. Name Related Checks:
+- verifies matching names appear at start & end of constructs where required by language syntax
+- eg: labeled loops in java
+
+
+
+3.
+Static Checking					Dynamic Checking
+- type checking at compile time	before execution- deferred to runtime during execution
+- catches type erros early during compilation	- type erros surface at runtime during exaction
+- faster execution, no runtim typecheck overhead- slower, type check overhead
+- varaiable declared explicitly with types	- variables hold values of any type without 						explicit types
+- more rigid, strict compiler rules		- highly flexible, rapid prototyping
+- c c++ java ml					- python prolog lisp
+
+
+
+4.
+Type Casting					Type Coercion
+- programmatically requested by developer 	- automatic type conversion implicity by 
+directly in source code				compiler
+- can be aplied to compatible/incompatible	- only to compatible data types
+- casting operator/function 			- automatic
+- destination data may be smaller than source	- destination cant be smaller than source
+- during program design				- during compilation
+- float(x), inttoreal(x)			- int x + float y
+
+
+
+5.
+Type Expression:
+- formal notation used by compiler to represent type of stricture of programming language construct/expression
+
+Components:
+1. Primitive base types:
+A. built in primitve types: basic data types like int, real, char, Boolean
+B. type-error: signals type error during semantic analysis
+C. vod: absence of type
+
+2. Type Names:
+- names assigned to types are valid type expressions
+
+3. Composite type constructors:
+A. arrays: if T is type expression & I is index range then array(I,T) is type expression
+B. structures: T1 T2 f1 f2 are field names then (f1,T1) (f2,T2) is type expression
+C. pointers: if T is type expression thien pointer(T) is type expression
+D. functions: if T1 T2 then (T1,T2)->T is type expression
