@@ -1,0 +1,93 @@
+1.
+E Government Architecture: FIG
+- comprehensive framework outlining design, development, implementation & operation of digtal government services
+- strcutures public adminstartion & technical systems into 5 interconnected archirtectural layers
+
+Layers: PEBIT
+1. Presentation Layer/UI:
+- identifies system users like citizens, businesses, govt empolyees & provides visible entry channels like citizen web portals, mobile apps, public kiosks
+
+2. E-Governent Layer:
+- manages service delivery workflows & operates Serivce Delivery Gateway to provide single point service access
+
+3. Business Architecture Layer:
+- defines govt business functions & liens of business, driving BPR to streamline transactions & eliminate manual touchpoints
+
+4. Information Architrecture LAyer:
+- structure, organization & mangemnt of info assests
+- common centralized database to eliminate redundancy & ensure consistency
+	- Service Classification: categorizes horizontal & vertical service components independent of business functiosn for 	app reuse
+	- Data Standardization: enforces uniform discovery, taxonomies, ad-hoc queires & fixed recurrign transactions
+
+5. Technology Architetcure Layer:
+- categories underlying standards, broadband internet connectivity, server hardware, data centers, cloud platforms that enable delivery of service components
+
+
+eGIF Interoperability Framework: FIG
+- agreed upon set of technical specifications, data standards, semantic vocabs, concepts, principles, policies that public sector agencies adopt to interact seamlessly & jointly deliver public services
+
+Levels: OST
+1. Organizational Interoperability:
+- how different organizations collaborate to achieve mutually agreed e government goals
+- BPR including governemtn orders, process changes, organizational structures
+
+2. Semantic Interoperability:
+- ensures that exchanged data retains its exact, unambiguous meaning across different departmental systems through standard data descriptions & taxonomies
+
+3. Technical Interoperability:
+- covers applications, hawrdware, network protocols, security sepcificatoinsm data exchange formats
+
+Influencing Factors: SEMPL
+- Political: strategy related issues
+- Legal: IPR, copy right, content regulation
+- Managerial: training, motivation, reorientation of staff from public agencies
+- Economic: funding related issues
+- Socio Cultural: difference in culture, working pracitcies, trust
+
+Need:
+- eliminates departmental data silos
+- reduces agency operating costs
+- improves public service quality
+- enchances coordination & transparency
+
+E-Readiness:
+- degree to which a country, community, or government organization is ready, willing, & structurally prepared to obtain benefits arising from ICT
+
+Requirements: ADSCG
+1. Access to Infrastructure:
+- reliable & affordable internet connectivity, mobile netowrks, access points in both rural & urban areas
+- access to devices like ocmputers, smartphones
+
+2. Digital Literacy & Skills:
+- skills to navigate online platforms, use apps, evalute online info, protect from cyberthreats
+- digital literacy programs & education initiatives
+
+3. Government Policies & Regulations:
+- polcies related to ICT, internet acces, digital rights, data privacy, cybersecurity
+
+4. Socio-economic Factors:
+- income levels, afoordability of IT devices, dfigital payment sytsme
+- cultural attitudes towards technology, demographic characteristics
+
+5. Collaboration & Partneership:
+- stakeholders, govt, private sector civil socirty, international org to address gaps
+
+Infrastructural Prerequisites: DLLHIT
+1. Data Systems:
+- converts manual paper records into structured EMIS, databasesm data warehouses
+- focus on data quality, security, cleansing legacy administrative records
+
+2. Legal:
+- legal frameworks like IT Acts, DS Acts, PKI regualtions to give legal validity to online transactions
+
+3. Human:
+- technical manpower like SA, progammers, DBAs, & trains non technical civil servants for operational change management
+
+4. Institutional:
+- sets up specialized IT management commitites, software development units, hosting centers to geovern e initiatives
+
+5. Technological:
+- high speed networking backbones, hardware, cloud platforms, data centers
+
+6. Leadership & Strategic Planning:
+- top level executive vision, political commitment, clear action plans defining project scope, timeliens & budget

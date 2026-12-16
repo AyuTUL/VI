@@ -72,7 +72,7 @@ Data warehousing & data mining applications
 - clusters schools based on infrastructure, student-teacher ratios to forecast classroom, laboratory, and teacher staffing needs
 
 5.
-Data Warehouse:
+Data Warehouse: FIG
 - central repository of electronically stored data gathered from hereogenous operational systems, designed specifically for reporting, analytical quereies & desicions support
 
 Characteristics: SINT
@@ -82,7 +82,7 @@ Characteristics: SINT
 4. Non volatile: once data is entered, it is permanent & cant be changed
 
 
-Data Mining:
+Data Mining: FIG
 - analyzing large datasets from different perspectives to extract hidden predictive patterns, correlations, trends & actionable knowledge using ML, statistics & database algorithms
 
 

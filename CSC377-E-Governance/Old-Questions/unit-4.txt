@@ -121,7 +121,7 @@ Cross Pillar Services: IBTIM
 
 5.
 Challenges to E Governance Security:
-1. Technical: MPDWE
+1. Technical: MPDWL
 A. Malware & Ransomware: viruses, worms, ransomware encrypt govt db & demand ransom payments
 B. Phishing & Social Engineering: deceptive emails designed to steal administrator credentials/citizen identities
 C. DDos: flooding public web portals with artificial traffic to crash online govt services

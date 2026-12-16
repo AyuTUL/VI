@@ -1,0 +1,108 @@
+1.
+Digital Governance Models: FIG
+- conceptual framework that defines how ICT is deployed to structure, mangae & distribute publc domain infro, facilitate interactions bewten G2C, enhance public service delivery
+
+1. Broadcasting/Wider Dissemination Model:
+- spearding govt info already available in public domain in wider domain using ICT
+- one way distribution of existing public documents
+
+Applications: https://doit.gov.np
+- publishgin laws & legistlations online
+- dissimenating public info
+- external info validation
+
+Evalutaion: 
+- empowers citizens						- vulnerable to state censorhip
+- enhances public accountability				- fails in optimal ignorance
+- technologically simple					- one way interaction
+
+2. Critical Flow Model:
+- making critical information available to target audience/wider public doain using ICT channels
+- deliberately hidden info directed towards judicial benches, civil society, opposition parties
+
+Applications: https://cvc.nic.in
+- exposing state failure & orruption
+- whistleblower & investigative platforms
+- civil society watchdogs
+
+Evaluation:
+- direct pressure for reform					- state suppression risks
+- reduces exploitative governance				- lack of internal government incentive
+- effective in opoque environment				- high security risk for sources
+
+3. Comparative Analysis Model:
+- evaluates governance practices by analyzing best practices & using them as benchmarks to evaluate other administrative practices
+- infite storage & retrieval
+
+Applications: https://www.oneworld.org
+- policy evaluation & future planning
+- glkobal development benchmarking
+- decision maker performance tracking
+
+Evaluation:
+- evidence based governance					- data standatdf depedencies
+- mobilizes public opinion					- resource & skill intesive
+- high strategic value						- risk of context misinterpretation
+
+4. Mobilization & Lobbying Model:
+- planned info flow to assemble strong virtual communities that complent real wolr d civic actions
+
+Applications: https://www.panchayats.org
+- fostering public debates on global themes
+- forming pressure groups
+- amplifying marginalized voices
+
+Evaluation:
+- massive resource mobilization					- risk of digital fragmentation
+- empowers civil society					- requires active digital access
+- gauges public sentiment					- potential for manipulation
+
+5. Interactive Service Model:
+- direct interactive channel C2G2C
+
+Applications: gyandoot
+- electronic public service delivery
+- direct civic participation
+- interaective auto response system
+
+Evaluation:
+- direct access & high conveniance				- high infrastructure demands
+- reduces petty corruption					- cybersecurity & priovacy risks
+- saves time & operational costs				- exclusion via digital divide
+
+
+E-Governance Maturity Model: FIG
+- diagnostic benchmarking framework that defines sequential stages of maturity to evaluate, rank & guide an org's e governance implementation
+
+Levels: CIPRI
+1. Closed:
+- org doesn't use ICT for good governance & has not immediate plants to do so
+- fully manual & tradiontnal paper based operations
+- close to external network connectivity & digital info sharing
+- driven by geographical remoteness, lack of exposeure to ICT, absence of strategic vision/resources
+
+2. Initial:
+- top management recognizes advantages of CIT but efforts are experminetal, unorganized & adhoc
+- lacks top level stragic direction & formalized plans
+- isolated individual automation attempts that collapse once key enthusiasts move on
+- unplanned accumulation of IT hardware, underutilized
+
+3. Planned:
+- e governance becomes explicit item on org's strategic management agenda
+- strategic thinking & visionary leadership actively guide e governance initiatives
+- systematic allocation of financial, technical, human resources
+- formal planning to eastalbish core buldign blocks of e readiness
+
+4. Realized:
+- org successfully deploys digital infrastructure & operationalizes public services
+- establishes required building blocsk liek strategic leadership, instituinbal infrastructure, ICT hardware/netowkr, legal frameworks, trained human reousrces
+	- retrospected: business processes are aligned with digital vision
+	- e-ready: infrstrucrte & stakeholder awareness are fully established
+	- partially open: core digital services are operationalized, G2E
+	- open: compelte deploiyment off integrated systems, G2C G2B G2G
+
+5. Institutionalized:
+- org sustain realized state over time until ee governacne becomes embeeded into daily org culture
+- e gov becomes standard operating procedure
+- conitnus iteration close design reality gap
+- complete user acceptance, high operational efficeny, sustained good governance

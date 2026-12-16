@@ -1,0 +1,23 @@
+1.
+E Government Life Cycle: FIG
+- 5 stage iterative framework to design, build, deploy digital public admisintration sstems while minizming risk of project failure
+
+Stages: PADSI
+1. Project Assessment:
+- identifies potential e gov projects based on unresolved problem or new tech opportunity
+- outline project paramentrs & evaluates feasibility before committing resources
+
+2. Analysis of Current Reality:
+- analze xisting organizational basline across ITPOSMO dimensions
+- conducts SWOT analysis to document current administrative realities
+
+3. Design of Proposed New System:
+- formlautes clear system objects & defines how 7  ITPOSMO dimensions wil change
+- design bot hfront  nd citizen interfaces & underlying back end office workflows, evaluating hardware/software architecture
+
+4. System Construction:
+- acquires IT infrastructure, installs hardware, writes code, test sytsme modules & produces technical domucmentasiton
+
+5. Implementation & Beyond:
+- data migration, user training, rollout
+- post implementation monitoring evaluates performance, handles ongoing maintenance, feeds into future project assessment cycles

@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS ecommerce_lab3
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ecommerce_lab3;
+
+CREATE TABLE IF NOT EXISTS checkouts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    address VARCHAR(255) NOT NULL,
+    esewa_id VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    signature VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

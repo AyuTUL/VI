@@ -1,0 +1,24 @@
+CREATE DATABASE IF NOT EXISTS `1-add-to-cart`
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `1-add-to-cart`;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    address TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    product_name VARCHAR(100) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_1_add_to_cart_user FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+DROP DATABASE IF EXISTS `1-add-to-cart`;

@@ -1,0 +1,2 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order Success</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="form-card center"><h1 class="success">✓ Order Placed Successfully!</h1><p>User details and order have been saved into the database.</p><a href="index.php">Back to Products</a></main></body></html>
