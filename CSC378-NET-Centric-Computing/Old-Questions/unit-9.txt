@@ -1,0 +1,128 @@
+1.
+Virtual Machine							Docker Container
+- hardware level virtualization managed by Hypervisor		- OS level virtualization mangaged by Docker Engine
+- each VM requires complete Guest OS				- shares host OS kernel
+- slow due to boot guest OS					- near instant
+- heavy cpu, RAM, disk storage consumption			- lightweight with minimal CPU, RAM overhead
+- large image size due to full OS disk image			- small iamge size containing app + runtime
+- bound to hypervisor specfications				- highly portable across any OS with Docekr Engine
+
+
+
+2.
+Kestrel Web Server: FIG
+- default, lightweight, event driven, asynchronous, cross platform HTTP web server included natively in ASP.NET core
+- introduced with ASP.NET core to replace dependency on IIS
+- initialized in Program.cs using builder.WebHost.UseKrestrel()
+
+Features: HISPC
+1. Cross platform: runs on windows, Linux, macOS
+2. Performance: high throughput & scalable
+3. Self hosting: can run independently (dotnet run starts Kestrel)
+4. Integration: can work behind reverse proxy like IIS, Nginx, Apache for added security & load balancing
+5. HTTPS support: handles TLS/SSL certificates
+
+
+
+IIS Internet Information Services:
+- Microsoft's web server for windows
+- iis receives client requests & forwards to ASP.NET core
+
+Features:
+- windows integration
+- HTTPS & certificate management
+- authentication support
+- application pool management
+- logging & monitoring
+
+Nginx:
+- open source, high eprofrmance web server & reverse proxy for Linux servers
+- setup: client -> nginx -> kestrel -> ASP.NET core
+
+Features:
+1. high performance
+2. cross platform, more common with Linux server
+3. reverse proxy support
+4. load balancing
+5. HTTPS support
+
+Apache:
+- HTTP web server for ASP.NET core app
+- works as reverse proxy infront of Kestrel
+
+3.
+ANCM ASP.NET Core Module:
+- IIS module that helps IIS communicate with ASP.NET core apps
+- bridge between IIS & ASP.NET core apps
+- setup: user -> IIS -> ASP.NET core Module -> ASP.NET core app
+
+
+
+4.
+Microsoft Azure Hosting:
+- cloud computing platform used to host ASP.NET core apps via Azure app service
+
+Steps:
+1. create asp.net core app
+2. test app locally
+3. create Azure App Service
+4. choose appropriate .net runtime
+5. publish app to azure
+6. azure provides web address for app
+7. users can access app through internet
+
+Features:
+- no need to maintain physical server
+- internet accessible hosting
+- automatic scaling options: horizontal (Adding instances), vertical (upgrading hardware)
+- HTTPS support
+- monitoring & logging
+- integration with other Azure services
+- easy deployment from dev tools & source control systems
+
+
+
+5.
+Hosting & Deploying ASP.NET core app:
+- hosting means providing environment where asp.net core app can run & can be accessed by user sthough network/Internet
+- deployment means publishing app & transferring its required files to server/cloud platform for user access
+- includes compiling source code into optimized binary, packaging assets, publishing to target directory & setting up web server environment
+
+Steps:
+1. Code build & testing:
+- developers compile app code & execute automated unit test suites using .NET CLI
+	dotnet build -c Release
+	dotnet test
+
+2. Publishing artifacts:
+- compiles app, resolves 3rd party NuGet dependencies & packages excutable files intp output folder
+	dotnet publish -c Release -o ./publish
+
+3. Transferring artifacts to host server:
+- contents of ./publish directory like DLLs, appsettings.json, static web assets in wwwroot & web.config are copied to production host server directory
+
+4. Web server & process management configuration:
+- windows (IIS): points IIS website to published directory & configure ASP.NET core Module
+- Linux (Nginx): configure Nginx as reverse proxy forwarding requests to Kestrel 
+
+
+
+
+10.
+Containerization:
+- process of packaging app together with its required dependencies like libraries, runtime & configuration into lightweight, portable unit called container
+- ensures app runs same way everywhere
+
+Docker:
+- industry standard open source platoform for creating, running, sharing, managing containers
+
+dockerfile -> dotnet publish -> docker image -> docker container
+
+Dockerfile: text script containing setp by step instructions for bilding docker image
+Docker Image: read only template containing compiled app binaries & runtime environments
+Docker Container: runnable isolated instance of docker image
+
+Advantages:
+- eliminates 'it works on my machine' issues: ensures identical execution behavior across development, staging & production environment
+- lightweight & fast: starts in seconds using host OS kernel & consumes less RAM/CPU than VM
+- microservices & scaling: intregrates seamlessly with container orchestration tools like Kubernetes or Azure Container Apps

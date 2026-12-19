@@ -1,0 +1,152 @@
+1.
+jQuery:
+- JS library that provides simple methods for manipulating HTML elemetns, handling events, animation & making AJAX requests
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management - Student Entry</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        .error { color: red; font-size: 13px; display: block; }
+        .form-group { margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <h2>Library Book Issue Form</h2>
+    <form id="libraryForm">
+        <div class="form-group">
+            <label>Student Name:</label>
+            <input type="text" id="studentName" />
+            <span id="nameErr" class="error"></span>
+        </div>
+        <div class="form-group">
+            <label>Email Address:</label>
+            <input type="text" id="email" />
+            <span id="emailErr" class="error"></span>
+        </div>
+        <div class="form-group">
+            <label>Book Name:</label>
+            <input type="text" id="bookName" />
+            <span id="bookErr" class="error"></span>
+        </div>
+        <div class="form-group">
+            <label>Phone Number:</label>
+            <input type="text" id="phone" />
+            <span id="phoneErr" class="error"></span>
+        </div>
+        <button type="submit">Issue Book</button>
+    </form>
+
+    <script>
+        $(document).ready(function () {
+            $('#libraryForm').submit(function (e) {
+                e.preventDefault(); // Block default form submission
+                
+                // Clear existing error messages
+                $('.error').text('');
+                let isValid = true;
+
+                // Read input values
+                let name = $('#studentName').val().trim();
+                let email = $('#email').val().trim();
+                let book = $('#bookName').val().trim();
+                let phone = $('#phone').val().trim();
+
+                // 1. Validate Student Name
+                if (name === '') {
+                    $('#nameErr').text('Student Name is required.');
+                    isValid = false;
+                }
+
+                // 2. Validate Email
+                let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (email === '') {
+                    $('#emailErr').text('Email is required.');
+                    isValid = false;
+                } else if (!emailRegex.test(email)) {
+                    $('#emailErr').text('Enter a valid email address.');
+                    isValid = false;
+                }
+
+                // 3. Validate Book Name
+                if (book === '') {
+                    $('#bookErr').text('Book Name is required.');
+                    isValid = false;
+                }
+
+                // 4. Validate Phone Number (Exactly 10 digits)
+                let phoneRegex = /^(97|98)[0-9]{8}$/;
+                if (phone === '') {
+                    $('#phoneErr').text('Phone Number is required.');
+                    isValid = false;
+                } else if (!phoneRegex.test(phone)) {
+                    $('#phoneErr').text('Phone number must contain exactly 10 numeric digits.');
+                    isValid = false;
+                }
+
+                // Submit if valid
+                if (isValid) {
+                    alert('Form validated successfully! Book Issued.');
+                    // Example submission: this.submit();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+2.
+SPA Single Page Application: FIG
+- web app that loads single HTML web page initially & dynamically updates its content without completely reloading page whenever user interacts with it
+-re render initial necessary visual components instead of fetching compelte gTML document from server on
+every link click by communicating with Web APIs asyncly via HTTP/AJAX requests to exchange JSON data
+
+Advantages:
+- reduced server bandwidth: server transmits raw JSON data instead of resending full HTML markup on every reuqest
+- no complete page reload
+- better ux: fast desktop like ui without blank white screens during page reloads
+- suitable for interactive web apps
+- uses APIs to communicate with server
+
+
+
+3.
+Angular:
+- typescript based web framework by Google for building large scale enterrpise SPA
+
+Advantages:
+- complete all in one framework: routing, form validation, HTTP client comms, DI
+- typescript integration: strong typing helps detect bugs early during compliation
+- two way data binding: auto syncs data changes between model & ui view
+- enterprise suitability: higly structured & standard
+
+Disadvantages:
+- steep leaning curves
+- heavy bundle size
+- overkill ofr small projects
+
+React:
+- component based JS library by Meta for building interactive ui & SPA
+
+Advantages:
+- fast performance via virtual DOM: uses in memory virtual DOM before updating real DOM
+- resuable component architecture
+- gentler learning cureve
+- high flexivbity & ecosystem
+
+Disadvantages:
+- only UI library
+- unstandardized project structure
+- rapid ecosystem changes
+
+
+
+9.
+Need form validation:
+- prevents invalid & corrupted data
+- enhances ux via inline feedback
+- improves security by preventing XSS, SQLI
+- reduces server, network load by blocking invalid request at broswer layer

@@ -1,0 +1,195 @@
+1.
+XSS Cross-Site Scripting:
+- attacker inserts malicious clinet side scripts like JS into webpage, causing script to execute in another user's browser
+- attacker can steal cookies, session tokens, change content of web page via DOM manipulation, redirect browser to another page
+- caused due to lack of input validation, encoding, escaping
+
+Solution:
+- automatic HTML output encoding built directly into razor view engine
+- when rendering data using standard razor syntax (@Model.Property), razor ewngine auto converts special HTML characters into corresponding safe html entities
+	<: &lt
+	>: &gt
+	": &quot
+	': &#x27
+	&: &amp
+- since characters are converted to text entities, web browser interprets injected input strictly as plain text data rather than executable HTML/JS
+
+Vulnerable code:
+<div> @Html.Raw(Model.UserComment) </div>
+if UserComment contains <script>alert('XSS');<script> browser executes script immediately
+
+Secure Code:
+<div> @Model.UserComment </div>
+
+
+
+3.
+ASP.NET Core Identity:
+- built in framework for managing users & authentication in ASP.NET core apps
+- instead of manually building custom registration & authentication tables
+
+Features:
+- user registration, login & logout workflows
+- secure password hashing & complexity policies
+- account confirmastion via email & 2fa
+- user role assignment & claims management
+- pre built integration with EF core dbcontext
+
+
+
+4.
+Roles								Policies
+- grants access based on explicit role memebership		- based on custom logical rules/claims
+- checks only if user belongs to specific role			- evaluate multiple attrivutes, claims simultaneously
+- applied directly on controllers/actions using string atributes- configured centrally ing program.cs using AddAuthorization()
+- changing role requirements requires updating attributes across- decouples authorization logic from controller attributes
+multiple files
+- [Authorize(Roles="Admin")]					- [Authorize(Policy="ITDepartmentOnly")]
+
+[Authorize(Roles="Admin")]
+public IActionResult AdminPanel() {
+	return View();
+}
+
+builder.Services.AddAuthorization(options => {
+	options.AddPolicy("ITDepartmentOnly", policy =>
+		policy.RequireClaim("Department","IT"));
+});
+
+
+
+5.
+OR Open Redirect Attack:
+- web app accepts unvalidated URL parameter like returnUrl & redirects user to target URL without verifying destionation domain belongs to trusted app
+- phising risk: attackers disguise malicious links behind legitimate domain names to trick users into visting external credential stealing sites
+
+Vulnerable code:
+public IActionResult Login(string returnURL) {
+	// Login successful
+	return Redirect(returnURL);
+}
+
+attacker creates link: https://college.edu/login?returnURL=https://malicious.com
+phishing 
+
+Secure code:
+public IActionResult Login(string returnURL) {
+	//Login successful
+	if (Url.IsLocalUrl(returnURL))
+		return Redirect(returnURL);
+	return RedirectToAction("Index","Home");
+
+ensures destination is within same application
+
+
+
+6.
+SI SQL Injection:
+- caused when app concatenates raw, unvalidated user input directly into SQL command strings
+- attacker inserts malicious SQL into input fields to manipulate underlying SQL query syntax executed by db engine
+
+Vulnerable code:
+string username = txtUser.Text;
+string query = "SELECT * FROM Students WHERE Username = '" + username + "' AND Password = '" + password + "'";
+
+attacker inputs ' OR '1'='1
+'1'='1' is always true for every row in db, query returns user records allowing unauthorized access without valid password
+
+attacker inputs admin'; DROP Table Students; --
+db executes SELECT query, followed by malicious DROP command, destroying database permanently
+-- comment
+
+Secure code:
+1. EF Core:
+var student = db.Students.FirstOrDefault( s=> s.USername==username && s.Password=password);
+
+user input is treated as data, not part of SQL command
+
+2. Parameterized query:
+string query = "SELECT * FROM Students WHERE Username = @username";
+
+Sqlcommand cmd = new Sqlcommand(query,connection);
+cmd.Parameters.AddWithValue("@username",username);
+
+SqlDataReader reader = cmd.ExecuteReader();
+
+
+
+7.
+Claim:
+- key value pair statement attached to authenticated user's identity describing specific attribute/property of that user issued by trusted authority
+- acts as data points for fine garined authorization decisions using policies
+
+Policy:
+- named authorization rule consisting of one/more requiremtns like matching claims, roles, custom logical checks registered in Program.cs that user must satisfy to access a resource 
+
+Hidden Field:
+- invisible HTML input element used to hold data inside form without rendering on UI
+	<input type="hidden" id="studentID" name="studentID" value="101"/>
+	<input type="hidden asp-for="StudentID"/>
+
+Need: client side state management across HTTP request cycles
+- preserving record identifiers: maintaining db primary keys during form updates
+- multi step form wizards: passing step indicators or temporary data between sequential pages
+- CSRF security tokens: embedding anti-forgery tokes auto generated by form tag helpers
+
+
+
+8.
+CSRF Cross Site Request Forgery:
+- web security vulnerability that tricks authenticated user's browser into sending unauthorized commands to vulnerable website where user is currently logged in
+
+Steps:
+1. user logs into web app bank.com, establishing active authentication session cookie in their browser
+2. without logging out, user visits attacker controlled website
+3. malicious site contains invisible HTML form/script that auto submits request to bank.com/transfer
+4. user's browser auto attaches existing authentication cookie, causing target server to process request as legitimate
+
+Vulnerable code:
+form:
+Change email:
+New email = ____
+Change email button
+
+Controller:
+[HttpPost]
+public IActionResult ChangeEmail (string email) {
+	//change email
+	return RedirectToAction("Profile");
+}
+
+Form:
+<form method="post" action="/Student/ChangeEmail">
+	<input type="email" name="email">
+	<button type="submit">Change email</button>
+</form>
+
+student is already logged into college.edu
+attacker creates malicious website containing hidden form that submits request to college.edu/Student/ChangeEmail with attacker's email address
+browser sends request using student's existing login session
+
+Solution:
+- add anti-forgery token to form
+
+<form method="post" action="/Student/ChangeEmail">
+	@Html.AntiForgeryToken()
+	<input type="email" name="email">
+	<button type="submit">Change email</button>
+</form>
+
+Controller:
+[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult ChangeEmail (string email) {
+	//change email
+	return RedirectToAction("Profile");
+}
+
+
+
+11.
+Causes of SQL injection:
+1. dynamic SQL string concatenation: combining raw user input directly into SQL command sstring using + operator
+2. failure to use parameterized queires or object relation mappers
+3. omission of input sanitation: failing to validate, escape, filter special characters like ' ; -- in input fields
+4. excessive database permission: executing databse queriers under admin accounts rather than restricted db users
