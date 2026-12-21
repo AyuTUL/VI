@@ -18,8 +18,7 @@ CREATE TABLE
         user_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         full_name VARCHAR(100) NOT NULL,
         email VARCHAR(150) NOT NULL UNIQUE,
-        password_hash VARCHAR(255) NOT NULL,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        password_hash VARCHAR(255) NOT NULL
     ) ENGINE = InnoDB;
 
 -- One cart per user. No guest carts.
@@ -27,17 +26,15 @@ CREATE TABLE
     IF NOT EXISTS carts (
         cart_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         user_id INT UNSIGNED NOT NULL UNIQUE,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE CASCADE
     ) ENGINE = InnoDB;
 
 CREATE TABLE
     IF NOT EXISTS cart_items (
-        cart_item_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         cart_id INT UNSIGNED NOT NULL,
         product_id INT UNSIGNED NOT NULL,
         quantity INT UNSIGNED NOT NULL CHECK (quantity > 0),
-        UNIQUE KEY uq_cart_product (cart_id, product_id),
+        PRIMARY KEY (cart_id, product_id),
         FOREIGN KEY (cart_id) REFERENCES carts (cart_id) ON DELETE CASCADE,
         FOREIGN KEY (product_id) REFERENCES products (product_id)
     ) ENGINE = InnoDB;

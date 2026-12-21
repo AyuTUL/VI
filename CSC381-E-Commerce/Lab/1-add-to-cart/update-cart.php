@@ -1,7 +1,5 @@
 <?php
 require __DIR__ . '/config/functions.php';
-require_login();
-check_post();
 
 $changeValue = post('change');
 if ($changeValue !== '1' && $changeValue !== '-1') {

@@ -41,14 +41,24 @@ a {
 }
 
 .card,
+.box,
 table {
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 8px
 }
 
-.card {
+.card,
+.box {
     padding: 16px;
+}
+
+.box {
+    max-width: 440px;
+    margin: 16px auto
+}
+
+.card {
     display: flex;
     flex-direction: column
 }
@@ -63,15 +73,15 @@ table {
 
 .card strong {
     display: block;
-    margin-top: auto;
-    margin-bottom: 0
+    margin-top: auto
 }
 
 .card form {
     margin-top: 10px
 }
 
-button {
+button,
+.button {
     display: inline-block;
     background: #2563eb;
     color: #fff;
@@ -92,7 +102,17 @@ td button {
     margin: 0
 }
 
-input {
+nav form {
+    margin: 0
+}
+
+label {
+    display: block;
+    margin: 12px 0
+}
+
+input,
+textarea {
     display: block;
     width: 100%;
     padding: 9px;
@@ -100,6 +120,13 @@ input {
     border: 1px solid #bbb;
     border-radius: 5px;
     font: inherit
+}
+
+.field-feedback {
+    display: block;
+    color: #b42318;
+    font-size: 0.875rem;
+    min-height: 1em
 }
 
 .scroll {

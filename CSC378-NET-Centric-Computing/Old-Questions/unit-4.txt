@@ -1,0 +1,50 @@
+1.
+Razor:
+- default view engine used by ASP.NET core MVC to generate dynmiac HTML pages
+- devs can embed C# code directly inside HTML markup using @ symbol in .cshtml view files
+
+
+
+2.
+Lifetime of DI: TSS
+1. Transient:
+- creates new instance every time service is requested
+- for lightweight, stateless services
+
+	builder.Services.AddTransient<Iservice, MyService>();
+
+2. Scoped:
+- creates one instance per HTTP request which is shared throughout that request
+- new instance is create for next request
+- for stateful services within request
+
+	builder.Services.AddScoped<Iservice, MyService>();\
+
+3. Singleton:
+- creates only one instance for entire app lifetime which is shared across all requests
+- app wide cache/config settings
+	builder.Services.AddSingleton<Iservice, MyService>();
+
+Lifecycle of DI:
+1. Registration:
+- services & interfaces are registered inside program.cs via builder.Services.Add
+
+2. Resolution & Injection:
+- when HTTP request enters pipeline & instantiates controller, IoC container chcks construction paramtesr, creates instances according to defined lifetome & injects them
+
+3. Disposal:
+- when HTTP request/app terminates, IoC container auto clens up & disposes of service instances implementing IDisposable, preventing memory leaks
+
+
+
+3.
+Action types: VCJRRFENB FCBVNEJRR
+1. ViewResult: rendesr HTML view page suing Razor
+2. ContentResult: returns plain text content string
+3. JsonResult: serializes data objects into JSON format
+4. RedirectResult: redirects to another URL
+5. RedirectToActionResult: redirects execution to another action method
+6. FileResult: returns file for download
+7. EmptyResult: returns no content
+8. NotFoundResult: HTTP 404 Not Found status code
+9. BadRequestResult: HTTP 400 Bad Request status code

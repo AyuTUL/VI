@@ -29,5 +29,5 @@ function nav(): string
         return $html . '<a href="login.php">Log in</a> <a href="register.php">Register</a>';
     }
     return $html . '<a href="cart.php">Cart</a> <span>' . e($_SESSION['user_name']) . '</span>'
-        . '<form action="logout.php" method="post">' . csrf_field() . '<button class="grey">Log out</button></form>';
+        . '<form action="logout.php" method="post"><button class="grey">Log out</button></form>';
 }

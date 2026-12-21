@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . '/config/functions.php';
 $userId = require_login();
-check_post();
 
 if (!isset($_SESSION['order_token']) || !hash_equals($_SESSION['order_token'], post('order_token'))) {
     flash('This checkout form was already used or is out of date.');
@@ -89,4 +88,4 @@ try {
 }
 
 unset($_SESSION['order_token']);
-redirect('order_confirmation.php?id=' . $orderId);
+redirect('order-confirmation.php?id=' . $orderId);

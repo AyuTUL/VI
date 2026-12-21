@@ -32,8 +32,7 @@ page_top('Checkout');
     <?php endforeach; ?>
     <tr><th colspan="3">Total</th><th><?= money(cart_total($items)) ?></th></tr>
 </table></div>
-<form action="place_order.php" method="post" class="box" id="checkout-form">
-    <?= csrf_field() ?>
+<form action="place-order.php" method="post" class="box" id="checkout-form">
     <input type="hidden" name="order_token" value="<?= $_SESSION['order_token'] ?>">
     <label>Full name<input name="name" maxlength="100" value="<?= e($old['name'] ?? $user['full_name']) ?>" required></label>
     <label>Email<input type="email" name="email" id="checkout-email" maxlength="150" value="<?= e($old['email'] ?? $user['email']) ?>" required>
@@ -51,7 +50,6 @@ page_top('Checkout');
     <label>Email signature<input type="text" name="email_signature" id="email-signature" minlength="3" maxlength="100" value="<?= e($old['email_signature'] ?? '') ?>" required>
         <small class="field-feedback" id="signature-feedback" aria-live="polite"></small>
     </label>
-    <p class="message">Classroom checkout only: the card number is validated in your browser and is not sent or saved. No payment is processed.</p>
     <button>Place order</button>
 </form>
 <script src="js/checkout.js" defer></script>

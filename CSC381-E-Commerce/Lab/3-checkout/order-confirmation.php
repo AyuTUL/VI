@@ -3,7 +3,10 @@ require __DIR__ . '/config/functions.php';
 $userId = require_login();
 
 // user_id in WHERE: nobody can read another user's order by changing the id.
-$stmt = $pdo->prepare('SELECT * FROM orders WHERE order_id = ? AND user_id = ?');
+$stmt = $pdo->prepare(
+    'SELECT order_id, customer_name, delivery_address, total_amount
+     FROM orders WHERE order_id = ? AND user_id = ?'
+);
 $stmt->execute([(int) ($_GET['id'] ?? 0), $userId]);
 $order = $stmt->fetch();
 if (!$order) {

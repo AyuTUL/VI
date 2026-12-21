@@ -1,9 +1,10 @@
 <?php
 require __DIR__ . '/config/functions.php';
-check_post();
+require_login();
 
+$productId = (int) post('product_id');
 $stmt = $pdo->prepare('SELECT product_id, name FROM products WHERE product_id = ?');
-$stmt->execute([(int) post('product_id')]);
+$stmt->execute([$productId]);
 $product = $stmt->fetch();
 
 if ($product) {

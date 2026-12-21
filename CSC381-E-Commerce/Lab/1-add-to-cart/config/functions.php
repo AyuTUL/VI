@@ -3,7 +3,7 @@ require __DIR__ . '/database.php';
 
 // Own session name per lab, so labs on the same localhost never share login or cart.
 session_name(DB_NAME);
-session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
+session_start();
 
 require __DIR__ . '/cart.php';
 
@@ -36,24 +36,6 @@ function redirect(string $url): void
 function flash(string $message): void
 {
     $_SESSION['flash'] = $message;
-}
-
-function csrf_field(): string
-{
-    $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
-    return '<input type="hidden" name="csrf" value="' . $_SESSION['csrf'] . '">';
-}
-
-// Every state-changing request must be a POST carrying our secret token.
-function check_post(): void
-{
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        redirect('index.php');
-    }
-    if (!isset($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], post('csrf'))) {
-        http_response_code(403);
-        exit('Form expired. Go back, reload the page and try again.');
-    }
 }
 
 function cart_items(PDO $pdo, ?int $cartId): array

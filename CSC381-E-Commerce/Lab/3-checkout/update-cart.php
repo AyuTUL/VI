@@ -1,9 +1,13 @@
 <?php
 require __DIR__ . '/config/functions.php';
 require_login();
-check_post();
 
-$change = post('change') === '1' ? 1 : -1;
+$changeValue = post('change');
+if ($changeValue !== '1' && $changeValue !== '-1') {
+    flash('Invalid quantity change.');
+    redirect('cart.php');
+}
+$change = (int) $changeValue;
 $cartId = current_cart_id($pdo);
 
 if ($cartId !== null) {

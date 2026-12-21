@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . '/config/functions.php';
 require_login();
-check_post();
 
 $stmt = $pdo->prepare('SELECT product_id, name FROM products WHERE product_id = ?');
 $stmt->execute([(int) post('product_id')]);

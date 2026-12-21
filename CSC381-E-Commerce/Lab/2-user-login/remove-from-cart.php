@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/config/functions.php';
-check_post();
+require_login();
 
 $cartId = current_cart_id($pdo);
 if ($cartId !== null) {

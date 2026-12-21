@@ -9,8 +9,7 @@ const DB_PASS = '';
 set_exception_handler(function (Throwable $e) {
     error_log($e->getMessage());
     http_response_code(500);
-    echo 'Something went wrong. Check that MySQL is running and database/setup.sql is imported.';
-    exit();
+    exit('Something went wrong. Check that MySQL is running and database/setup.sql is imported.');
 });
 
 $pdo = new PDO(

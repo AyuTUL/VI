@@ -1,28 +1,181 @@
-1. ado.net FIG
--ActiveX Data Objects .NET)
--core component of .NET framework class library that provides data access services
--allows .NET app to connect to RDBMS to wexecute SQL commands and retrieve structured data
+1. ADO.NET FIG
+-ActiveX Data Objects .NET
+-core component of .NET framework class library that provides data access services by microsoft
+-allows .NET app to connect to RDBMS like MySQL, SQL Server to wexecute SQL commands and retrieve structured data
 
-components of ADO.NET:
--connection class:
-	establishes communication between app and database
-	SqlConnection
-	server, database, trusted_connection, TrustServerCertificate
+Components
+1. Connection class: SDTT
+- establishes communication between app and database
+- SqlConnection
+- server, database, trusted_connection, TrustServerCertificate
+	
+	using Microsoft.Data.SqlClient;
+	
+	string conString="Server = localhost; Database = collegedb; Trusted_Connection = True; TrustServerCertificate = True";
+	SqlConnection conn = new SqlConnection(conString);
+	
+	con.Open();
+	con.Close():
 
--command class:
-	executes SQL statements against database
-	SqlCommand
+2. Command class:
+- executes SQL statements against database
+- SqlCommand
+	
+	using Microsoft.Data.SqlClient;
+	
+	string sql = "INSERT INTO Student VALUES ('Ram', 20)";
+	SqlCommand cmd = new SqlCommand(sql, conn);
+	cmd.ExecuteNonQuery(); // insert, update, delete
 
--data reader class:
-	reads records one by one from database
-	requires constant connection
-	SqlDataReader
+	string sql = "SELECT COUNT(*) FROM Student";
+	SqlCommand cmd = new SqlCommand(sql, conn);
+	int total = (int)cmd.ExecuteScalar(); // return single value
 
--data adapter class:
-	transfers data between database and dataset
-	can work disconnected
-	SqlDataAdapter
 
--dataset class: 
-	store disconnected data
-	DataSet
+3. DataReader class:
+- reads records one by one from database
+- requires constant connection
+- SqlDataReader
+
+	using Microsoft.Data.SqlClient;
+
+	string sql = "SELECT * FROM Student";
+	SqlCommand cmd = new SqlCommand(sql, conn);
+	
+	SqlDataReader reader = cmd.ExecuteReader();
+	while(reader.Read()) {
+		Console.WriteLine(
+			reader["Name"] + " " + reader["Age"]);
+	}
+	reader.Close();
+
+4. DataAdapter class:
+- transfers data between database and dataset
+- can work disconnected
+- SqlDataAdapter
+
+	using Microsoft.Data.SqlClient;
+
+	string sql = "SELECT * FROM Student";
+	
+	SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+	DataSet ds = new DataSet();
+	da.Fill(ds); // .Update();
+	Console.WriteLine(
+		ds.Tables[0].Rows.Count);
+
+5. DataSet class: 
+- store disconnected data
+- DataSet
+
+
+
+2.
+using System;
+using Microsoft.Data.SqlClient;
+	
+class Program {
+	static void Main() {
+		
+		string connString="Server=localhost; Database=IOST; Trusted_Connection=True; TrustServerCertificate=True";
+		SqlConnection conn = new SqlConnection(connString);
+		conn.Open();
+
+		string insert = "INSERT INTO FACULTY(Course_Name, CourseID, No_of_Semester, Fee) Values
+			('CSIT', 101, 8, 140000),
+			('BIT', 102, 6, 300000)";
+		SqlCommand cmd1 = new SqlCommand(insert, conn);
+		cmd1.ExecuteNonQuery();
+
+		string retrieve = "SELECT Fee FROM FACULTY WHERE Course_Name='CSIT'";
+		SqlCommand cmd2 = new SqlCommand(retrieve, conn);
+		SqlDataReader reader = cmd2.ExecuteReader();
+
+		while(reader.Read()) {
+			Console.WriteLine("Fee: " + reader["Fee"]) + "\n");
+		}
+		
+		reader.Close();
+		conn.Close();
+	}
+}
+
+
+
+3.
+using Microsoft.EntityFrameworkCore:
+
+class BAG {
+	public int ID {get; set;}
+	public string Brand {get; set;}
+	public int Price {get; set;}
+	public int Date {get; set;}
+}
+
+class BagContext : DbContext {
+	public DbSet<BAG> Bags {get; set;}
+
+	protected override void OnConfiguring (DbContextOptionsBuilder options) =>
+		options.UseMySql(
+			"server=localhost;database=testdb;user=root;password=;",
+			ServerVersion.AutoDetect("server=localhost;database=testdb;user=root;password="));
+}
+
+class Program {
+	static void Main() {
+		using var db = new BagContext();
+		var books = db.Bags.Where(b => b.Date  == 2022).ToList();
+		
+		foreach (var b in books)
+			b.Price = 2000;
+		db.SaveChanges();
+
+		var oldBooks = db.Bags.Where(b => b.Date == 1981).ToList();
+		db.Bags.RemoveRange(oldBooks);
+		db.SaveChanges();
+
+		var result = db.Bags.Where(b => b.Price > 500).Select(b => b.Brand).ToList();
+
+		foreach (var brand in result)
+			Console.WriteLine(brand);
+	}
+}
+
+
+
+4.
+ORM Object Relational Mapper:
+- technique that connects OOP language with RDBMS
+- map classes to db tables, properties to columns, perform CRUD, generate SQL queries auto
+
+
+
+6.
+class Employee {
+	public int EmployeeId {get; set;}
+	public string Name {get; set;}
+	public int Salary {get; set;}
+}
+
+class EmployeeContext : DbContext {
+	public DbSet<Employee> Employees {get; set;}
+
+	protected override void OnConfiguring (DbContextOptionsBuilder options) =>
+		options.UseMySql (
+			"server=localhost;database=office;user=root;pass=;"
+			ServerVersion.AutoDetect("server=localhost;database=office;user=root;pass="));
+}
+
+class Program {
+	static void Main() {
+		using var db = new EmployeeContext();
+		
+		Employee emp = new Employee {
+			EmployeeID = 3.
+			Name = "John",
+			Salary = 12000
+		};
+		db.Employee.Add(emp);
+		db.SaveChanges();
+	}
+}

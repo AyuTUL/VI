@@ -21,8 +21,7 @@ page_top('Your Cart');
                     <td><?= e($item['name']) ?></td>
                     <td><?= money($item['price']) ?></td>
                     <td>
-                        <form action="update_cart.php" method="post" class="qty">
-                            <?= csrf_field() ?>
+                        <form action="update-cart.php" method="post" class="qty">
                             <input type="hidden" name="product_id" value="<?= (int) $item['product_id'] ?>">
                             <button name="change" value="-1" aria-label="Decrease">−</button>
                             <span><?= (int) $item['quantity'] ?></span>
@@ -31,8 +30,7 @@ page_top('Your Cart');
                     </td>
                     <td><?= money($item['subtotal']) ?></td>
                     <td>
-                        <form action="remove_from_cart.php" method="post">
-                            <?= csrf_field() ?>
+                        <form action="remove-from-cart.php" method="post">
                             <input type="hidden" name="product_id" value="<?= (int) $item['product_id'] ?>">
                             <button class="grey">Remove</button>
                         </form>
@@ -45,9 +43,5 @@ page_top('Your Cart');
             </tr>
         </table>
     </div>
-    <form action="checkout.php" method="post">
-        <?= csrf_field() ?>
-        <button>Continue to Checkout</button>
-    </form>
 <?php endif; ?>
 <?php page_bottom(); ?>

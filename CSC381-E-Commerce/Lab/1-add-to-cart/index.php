@@ -1,7 +1,9 @@
 <?php
 require __DIR__ . '/config/functions.php';
 
-$products = $pdo->query('SELECT * FROM products ORDER BY product_id')->fetchAll();
+$products = $pdo->query(
+    'SELECT product_id, name, description, price, image FROM products ORDER BY product_id'
+)->fetchAll();
 page_top('Pokémon Trading Card Store');
 ?>
 <h1>Product Catalog</h1>
@@ -12,8 +14,7 @@ page_top('Pokémon Trading Card Store');
             <h2><?= e($p['name']) ?></h2>
             <p><?= e($p['description']) ?></p>
             <strong><?= money($p['price']) ?></strong>
-            <form action="add_to_cart.php" method="post">
-                <?= csrf_field() ?>
+            <form action="add-to-cart.php" method="post">
                 <input type="hidden" name="product_id" value="<?= (int) $p['product_id'] ?>">
                 <button>Add to Cart</button>
             </form>
