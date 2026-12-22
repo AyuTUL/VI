@@ -1,0 +1,73 @@
+1.
+Technical Writing						Creative Writing
+- inform, request action, facilitate decision making		- entertain, evoke emotion, discover oneself, express 									artisitic vision
+- identified workplace readers, technical specialists,		- general literary readers, public seeking aesthetic/
+specific end users						emotional engagement
+- clear, concise, plain, direct, factual, formal		- complex, artistic, expressive, figurative
+- unambiguous meaning						- open to multiple interpretations/symbolic meanings
+- reader performs tasks, follows steps or extracts immediate	- draws inference/imaginative judgements that writer leaves
+data without guesswork						open
+- modular layouts, bold headings, itemized bullet lists,	- narrative prose paragraphs, chapters, lines, stanzas,
+callout visuals							dialogue
+
+Characteristics: SASOTO
+1. Subject:
+- how text portrays subject matter related to purpose of writing
+- based on tech, factual, accurate, objective & relevant to purpose of document
+- without personal opinions/emotions
+
+2. Audience:
+- readers, listeners, viewers to whom writing is intented
+- writer's job is to relate to purpose of writing to audience knowledge, expectation through audience analysis
+
+3. Organization:
+- logical, systematic sequence in writing to convey inteneded meanin, avoid confusing, boring readers
+- short paragrpahs, clear transitions, headings, subheadings, bullet points, tables, diagrams
+
+4. Style:
+- carefuil choice of words, phrases, verbal grammatical patterns, suitable document format
+- express writer's ideas clearly
+
+5. Tone:
+- attitude reflected in writing containing emotional overtones to make audience feel
+- objective, professional, courteous, factual, free from unnecessary emotional language
+- balance formality with readability
+
+6. Other Features:
+- implement mechanics of writing, computer graphics, tech knowledge along with writing to hold audience attention
+- using software tools to design documents to look inviting/attractive
+- bold face, italics, capital letters, colons, underline
+
+
+
+4.
+Technical Writing						Academic Writing
+- inform course of action, solve workplace problem, instruct	- demonstrate knowledge, prove thesis, argue point
+- specific workplace readers, clients, technicians, end users	- isntructors, professors, scholarly peers
+- modular design, informative headings, bulleted lists, visuals	- continuous text paragraphs
+- plain, direct, concise, domain jargon				- formal, academic, elaborate
+- consolidates, clarifies data to save reader time		- expands on research, offers detailed theoretical discussion
+
+
+
+5.
+Skills for improving technical writing:
+- audience analysis & adaptability
+- clear & concise plain language
+- visual literacy & document design
+- accurate research & data synthesis
+- metacognitive editing & proofreading
+
+How to acquire skills:
+- practice recursive writing process
+- analyze professional workplace models
+- conduct peer reviews & usability field tests
+- master technical software & desktop publishing tools
+
+
+
+6.
+Technical Writing:
+- genre of writing used by technicians like engineers to explain specialized, complex subjects in clear, concise, straight forward, user friendly language to specific audience for specific purpose
+- used in workplaces like offices, labs to give practical info to target audience helping them understand concepts, perform tasks, use products/services effectively
+- eg: user manuals, cookbooks, software documentation

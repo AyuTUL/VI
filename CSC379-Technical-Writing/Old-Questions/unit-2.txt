@@ -1,0 +1,52 @@
+1.
+Audience Analysis:
+- systematic process of identifying, gathering, evaluating info about readers' demographic, psychological, environmental characteristics before & during writing process
+- establish foundation for adapting content so that info is understood on 1st reading
+
+Audience Categorization:
+1. Specific:
+- single individual or cohesive, homogeneous group sharing exact same technical background, goal, pov
+
+2. Multiple:
+- diverse group of readers whose professional roels, technical expertise, educational levels, personal interests differ significantly
+	- primary: key decision makers, end users who authorized/requested document, read entire document
+	- secondary: affected by document, interested in its contents, read only selected portions
+
+Dimensions of Audience Analysis: PRICKD
+1. Knowledge Level:
+- audience's education, experience, familiarity with subject matter
+- high, moderate, low, technical, non technical
+- determine what audience already knows to avoid wasting time with redundant info, puzzling them with content beyond understanding, omitting something they must know
+- when to use tech language, jargon, summarize known knowledge & present complex info visually
+- eg: doctor's prescription can be understood by pharmacist but not by patient
+
+2. Role & Responsibility:
+- audience's position, responsibilities, job title, purpose for using document
+- dictates what info they prioritize
+- accommodate different sectiosn to satisfy different roles
+- eg: manager requires overview of outcomes, technicians require step by step procedures
+
+3. Interest:
+- what audience wants, needs to know, how motivated they are to read document
+- affected by age, experiencem cultural background, role
+- if audience isn't naturally interested, writers persuade using:
+	- logos: logical evidence, facts
+	- ethos: credibility
+	- pathos: emotional resonance
+	- kairos: timeliness
+- eg: engineering students are more interested in reading robotics papers than cooking manual
+
+4. Cultural Background:
+- audience's language, traditions, cusotms, beliefs, values, communnicatiion styles
+- different cultures have distinct patterns of thought, communication which audience considers proper behavior
+- understand differences to ensure no audience if offended, communication is open to all readers
+- eg: polite writing in Asian culture may unintentionally come off as sarcastic in American culture
+
+5. Personality:
+- audience's attitudes, preferences, communication styles
+- affected by culture, heredity, age, experience, role
+- writing should remain objective, presentation can be adjusted to suit audience
+- eg: managers prefer bottom line summaries, digital readers prefer scannable document
+
+6. Demographics:
+- attributes like age, gender, income level, education background refine document's delivery medium & visual design

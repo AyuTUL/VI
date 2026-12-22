@@ -1,0 +1,112 @@
+1.
+Writing process:
+- sequence of stages that a writer completse to create piece of writing
+- in tech writing, process builds on familiear creative writing habits but adds unique challenges like managing tech data page design, collaborative efforts
+
+Characteristics:
+1. Writing is recursive:
+- fundamentally recursive, not linear path but circular one where writers frequently move back & forth between predictable stages as new info discovered is added & errors are rectified
+- eg: in some stages writers expand document, generating ideas without judging usefulness but in other stage, writers make judgmenets & cut words
+
+2. Writing takes time:
+- creative act that requires sufficient tiem for ideas to incubate
+- allow time to cycle through all stages of writing
+- eg: 2 weeks to research, 1 day to write draft
+
+3. Writing is different for everyone:
+- what people do in each stage varies significantly from one person to next bsed on thinking style, personality, domain expertise
+- eg: some like prewriting, others like revising
+
+Stages:
+1. Planning:
+- writer generates idea & prepares to research, develop it
+
+A. Choosing a topic:
+- when topic is given, writer must learn about audience, purpose, scope, medium
+- if not given, use these tools:
+
+i. Brainstorming:
+- thinking about topic & listing everything that comes to mind before writing
+- talking ideas, taking notes, making flow chart of main points
+
+ii. Freewriting:
+- writing whatever comes to mind to discover idea without judging what is written & worrying about grammar/sentence structure
+	- open: writing about anything & seeing where it takes us
+	- focused: choosing a topic, frelly associating ideas with that topic
+	- looping: write 5 mins, stop, summarize in single sentence & repeat until ideas appear
+
+iii. Journaling:
+- notebook to record ideas & reactiosn to various issues
+- express ourselves, generate ideas, explore relationships among them
+
+B. Shaping an idea:
+- gives direction to writing by narrowing focus by asking who will benefit from infp & what sub topics are necessary
+
+i. Questioning:
+- informative wh questions, understanding perspectives of different people form basis of shaping idea
+- rhetorical analysis of purpose, context, audience, persona, evidence midway to make decision on new info
+
+ii. Reading:
+- while feeling stuck, read journals, serach engin, online database to find direction
+
+ii. Mapping:
+- visually analyzing parts of subject matter
+- beings with topic in middle, ideas are generated from it, related ones are connected
+- at a glance, gives major ideas, subtopics, relationships
+
+iii. Outlining:
+- informal, changeable plan for organizing topics, subtopics after mapping in chronological, spatial, casual order they appear in document
+- comparing, contrasting, examining similarities, differences, classifying, breaking down into parts to resolve issues
+
+2. Drafting:
+- draft is early version of document subject to change created using rough sketch obtained from planning stage
+- foucs on getting words down rather than perfection
+- order of writing odesnt matter but order of reading does, start anywhere, fill ingaps for readers later
+
+A. Introduction;
+- not 1st part to write but 1st to read
+- sets tone, forecasts topics, deifnes problems
+- relates to readers, hold attention, provide background of situation, research overview
+
+B. Body:
+- supports subtopics by elaborating, explaining, proving points with examples, tesitmonials, statistics, quotations, facts
+
+C. Conclusion:
+- summarize key points, specific call to action according to document type
+- eg: proposal reminds solution, research paper answers questiosn
+
+3. Revising:
+- make changes to content organization, word choice
+- big to little hierarchy of revision:
+	- level 1: content, verifying technical accuracy, completeness, factual validity
+	- level 2: organization, ensuring logical progression, clear sectionheadings, smooth transitions
+	- level 3: readabilirty & page design, formatting text with white space, bulleted lsits, scannable visual callouts
+
+4. Copyediting:
+- meticulous proofreading for correctness in grammar, spelling, mechanics, word choice
+- read draft aloud, backwards, electronic aids like word processing software to catch errors, fix awkward sentences
+
+5. Publishsing:
+- sendind document to requester in required ormat
+- look professional, meet on deadline, printed on good high quality paper, valid file format if delivered electronically
+
+
+
+2.
+Collaborative Writing:
+- writing with others as a group to compelte a document
+- more complex project, increasing chance of other with interdisciplinary people
+
+Advantages: IDEER
+- pooled interdisciplinary talent
+- quality enhance & early error detection
+- distributed workload & faster execution
+- enchanced ownership & consensus
+- improve work relationships
+
+Challenges: SAPUT
+- style fragmentation
+- administrative & versioning chaos
+- personality conflicts & groupthink
+- unequal workloads
+- takes longer time
