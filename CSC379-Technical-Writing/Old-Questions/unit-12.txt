@@ -1,0 +1,90 @@
+1.
+Ethics:
+- system of mral stantdards, values, rules that guide human behavior & helps individuals resolve questions of right, wrong
+- system of ethics is grounded in values, the core ideals like hoesty, justice, harwork, equality, respect that governs person's actions
+- values prompt individuals to set principles which are specific rules that direct daily workplace behavior
+
+Importance: PGC
+1. Builds goodwill & mutual trust: earn respect by being honest, polite, delivering what was promised
+2. Provides personal, professional peace of mind: clear conscience, reduced workplace stress, strong personal character
+3. Enhances organizational credibility & value:  fewer compliance violations, higher employee satisfaction, low work turnover
+
+Consequences: PRL
+1. Legal & financial liabilities: civil lawsuits, regulatory fines, breach of contract prosecutions, criminal convictions
+2. Destrcution of reputation: damages both individual's career & org's public brand equity beyond repair
+3. Harm to public safety: innacurate documentation lead sto physical injury, property damange, financial ruin for end users
+
+
+
+2.
+Ethical Dilemmas: PIPU
+1. Inaccurate/Suppressed safety info: mgmt pressure to release software on schedule leads to writers hiding vulnerabilities
+2. Plagiarism, IP theft: reusing propeitary source code, technical schematics, without permission/attribution
+3. Data distortion, misleading metrics: manipulating graph axes, selective omitting negative benchmarks to embellish product
+4. User privacy, data exploitation: documenting system collecting unauthorized user data, invasive surbelliance without consen
+
+Steps to resolve ethical dilemmas:
+1. Clarify your position:
+- ask would by action be legal? consult laws, contracts, company policies
+- identify central conflict like loyalty to manager vs honesty to public
+- review company's code of ethics & listen to inner conscience
+
+2. Analyze ethical dilemma:
+- take time to examince objective facts, collect document evidence separate verified facts from hearsay
+- discuss concerns with trusted mentors, legal counsel, internal compliance officres
+- explore all viable alternatives, weighing advantages & drawbacks of each
+
+3. Choose responsible course of action: RJUCECV JUCEVCR
+- evaluate alternatives against core ethical criteria:
+	- rights: will my actions infringe on rights, dignity of others?
+	- justice: are my actions just, fair?
+	- utility: will my actions affect most people in best way possible?
+	- care: do my actions show i care about others?
+	- empathy: do i have empathy for other people?
+	- consistency: is my decision consistent with other policies?
+	- values & principles: is my action consistent with values I follow?
+
+4. Evaluate outcomes/escalate:
+- present findings objectively to upper mgmt
+- if org refuses to fix dangerous, illegal practices, writer must consider external escalation, whistleblowing as last resort
+
+Creating culture of ethics: CLERC
+1. Ethical ledership: leaders model integrity, people feel less pressure to compromise standards
+2. Publish code of ethics: written pledge of corporate values including honesty, fairness, confidential & enforcing penalty
+3. Appointing ethics officers & committees: dedicated ethics oversight officers to report violation without fear
+4. Preventing fraud, check & balance: auditing financial expenditure, double check system
+5. Rewarding ethical behavior: publicy recognizing employees during performance reviews\
+
+
+
+3.
+Whistleblowing:
+- internal employee who publicly exposes org's illegal, unethical practices to executive authorities, regulatory biodes, public when internal negotiation fails
+- writer refuse to participate in concealing critical product defects, falyfying environmental impact reports, suppressing security vulnerabilities
+
+
+Workflow:
+- document everything: in secure offsite location
+- exhaust internal channels: resolve issues internally
+- consult specialized legal representation: seek guidance from attorney
+
+
+
+Ethical Pillars: LHCFPQ
+1. Legality
+2. Honesty
+3. Confidentiality
+4. Quality
+5. Fairness & Diversity
+6. Professionalism
+
+
+
+Defense Mechanisms: BBRFDRS
+1. Bandwagon approach: everyone else is doing so i can too
+2. Rationalization: inventing excuse to avoid facing reality
+3. Denial: refusing to acknowledge harm
+4. Blame: mgmt told me to do it so i did instead of taking reponsibilty ourself
+5. False security: believing no one will ever discover
+6. Revenge: 2 wrongs dont make a right
+7. Stress:

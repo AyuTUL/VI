@@ -1,0 +1,57 @@
+Document design:
+- choosing how to prenet basif document elemnts sos that message is clear, accessible, readable, visaulyl attractive
+
+Cutcomes:
+- accelerate reader comprehension
+- foster positive reader attitude
+- enhance page scannability
+
+Elements:
+1. White space: 
+- blank area on page without text/grpahics
+- rests eyes, seprate chinks of info
+- unclutter, inviting
+- wide margin, line spacingm gaps, buffere surrounding graphics
+
+2. Text alignment:
+- how text aling relative to page margins
+- left justification with ragged right edges
+- uniform, predicatble
+- full justifcaion creates rivers of white in middle
+- 50-50 chracters per line to reduce eye movement
+
+3. Tytpography:
+- selection of font style, size, casing
+- 10-12 point serif fonts like times new roman for body
+- san serif ofnts like arial fo rheadings and web screens
+- mix uppercase & lowercase letters
+
+4. Heading System:
+- short titels that introduce main ideas of slected text portions
+- visual outline, structural org of document in single glance
+- multi itreed hierafhy, font siz, placement to indicate major divisions, sub division
+
+5. Highlighting Features:
+- visual ceuws like boldface, italics, underlining, colored text, bullet lists, callout boxes
+- draw immediate reader attention to key terms
+- lists set text apart from marigns
+
+6. Medium Choice:
+- physical/electronic delivery vechicle
+- depends on purpse & audience whter paper or digital
+
+
+
+Importance of graphics:
+- simplify complex statistic
+- highlight trens over time
+- contrast discret quantities
+- demonstaete proprtions
+- cross culture comm using infrogarphs pictogrpahs
+
+Principles for effective graphics:
+- keep grpahics neat & simple
+- integrate seamlessly with text
+- provide seicifc titles, numbr, labels
+- cire borrowe dsourfes
+- use color purpoisefully cultre sesnsitivs
