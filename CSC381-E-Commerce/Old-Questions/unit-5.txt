@@ -1,0 +1,142 @@
+1. 
+Digital Signature: FIG 2
+- cryptographic construct created using public key cryptography and hash functions to authenticate origin, content of digital message in a manner that is provable to disinterested 3rd party
+- authentication mechanism enabling creator of message to attach encrypted code that is unforgeable
+
+Generation:
+- sender takes message M and generates fixed length message digest h using secure hashing algo
+- sender encrypts h using private key to produce digital signature S
+- S is attached to M & transmitted
+
+Verification:
+- receiver receives M and S
+- receiver decrypts S using sender's public key to get digest h'
+- receiver hashes M using same hash function to get digest h
+- if h==h' then S is valid
+
+Uses:
+- sender authenticity: confirms that message was signed by specific provate key owner
+- message integrity: guarantees not singlel byte of message was altered during transit
+- non repudiation: ensures sender cant later deny originating order/contact
+
+
+
+Social engineering:
+- form of deceit where attackers manipulate human emotions like curiosity, fear, greed, trust rather than exploiting technical software bugs to gain control over computer system or obtain confidential info
+- eg: Nigerian scam emails, impersonation, spear fishing
+
+Defense strategies: RIMES
+- Security awareness training: about fake verification request, phishing links, social engi tricks
+- MFA: biometrics, hardware tokens, OTPs so that stolen passwords aren't wnough for access
+- Email security agteways: filter phising campaings, spoofed domains and malicious links
+- RBAC: user can access only resources for spefici role
+- Identity verification protocol: password reset resquent changes
+
+
+
+2.
+Dimensions of e commerce security: INACAP
+1. Integrity:
+- ensures info displayed in website/transmitted over internet hasn't been altered by unauthorized 3rd party
+
+2. Non repudiation:
+- ensures e commerce particiapnts cant deny their online actions/orders
+
+3. Authenticity:
+- verifies true identity of individuals communicating over network
+
+4. Confidentiality:
+- ensures message & transaction data are accessible to only authorized parties
+
+5. Availability:
+- ensures e commerce website continues to function 24/7 as intended without downtime
+
+6. Privacy:
+- controls how personal details provided by customer are collected, stored, utilized by merchants
+
+
+
+3.
+Security threats in e commerce:
+- target client device like browser, communication pipeline like networks or merchant server like database
+- defense mechanism protect 6 INACAP pillars
+
+Types:
+1. Malware:
+- software threats like virus, worms, trojan horse, ransomware, bots
+- exploits software vulnerabilities in os, browsers, apps
+- steal login credentials, email, personal/financial data, build coordinated network of infected systems
+
+2. Spyware & Adware:
+- secretly monitors online behavior, logs user keystrokes, copies emails, relays data to unauthorized 3rd parties without permission
+- installs via drive by downloads, trojan attachments, deceptive pop ups
+- form of spyware used by advertisers to display unauthorized pop up ads & inject shopping links using browser parasites to modify browser settings & homepages covertly
+
+3. Social engineering & Phishing:
+- form of deceit where attackers manipulate human emotions like curiosity, fear, greed, trust rather than exploiting technical software bugs to gain control over computer system or obtain confidential info
+- eg: Nigerian scam emails, impersonation, CEO spear fishing
+- phishing onvolves sending fake emails, messages, links claiming from trusted institution
+- steal financial access codesm passwords, credit card details, download keyloggers
+
+4. Spoofing & Pharming:
+- hiding true identity by forging email sender address to masquerade as trusted host
+- auto redirecting legitimate web links to counterfeit website masquerading as intended site, haversting user login details & financial info
+
+5. DDoS:
+- flood target merchant servers, networks with excessive fake trffic/requests consuming system bandwith & rendering site unavailable to legitimate shoppers
+
+6. Insider threats
+- masquerader: unauthorized outsider who penerates system to operate under legitimate user account
+- misfeasor: authorized insider who misuses legitimate access privileges
+- clandestine: insider/outsider who seizes control via bug exploit/hidden access to bypass access control & evade auditing
+
+
+
+Data transaction security:
+- picking complex passwords
+- 2fa
+- secure payment gateway
+- ssl/tls
+- disabling password auto complete
+
+
+
+6.
+SSL Secure Socket Layer: FIG x2
+- standard security protocol developed by Netscape to establish encrypted link between web server & browser for private data transmission across open channels
+
+SSL Record Protocol:
+- lower layer
+- operates directly above TCP to provide basic security, integrity & encapsulation to higher layer protocols
+
+Higher Layer Protocols:
+- operates on top of record protocol to manage SSL connection & app traffic
+
+1. SSL Handshake Protocol:
+- invoked before any app data transmission
+- allows client, server to authenticate each other
+- negotiate encryption algos, compression methods, shared master secrets, session keys
+
+2. SSL Change Cipher Spec Protocol:
+- updates active security parameters of SSL connection
+- single message containing 1 byte value 1
+- pending state prepares new parameter secrets & active state uses current parameter for encryption/decryption
+
+3. SSL Alert Protocol:
+- singals error condition between transaction peers
+- 2 byte message
+- level: specifies severity level, warning or fatal
+- alert: specific error code describing exact problem encountered 
+
+6. SET: FIG 2
+- security framework by Visa and Masteracrd to protect credit card transaction over internet using
+PKI and digital certificate
+
+participants:
+- cardholder: authorized user of payment card who initiates online purchase
+- merchant: online seller who displays catalog goods and securely accepts credit card payments
+- issuer: cardholder's bank that issues card and manages crdit line
+- acquiere: merchant;s bank that processes payment transactions and credits funds to merchant account
+- payment gateway: intermediary operated by acquirer that decrpyts payment info, connects to bank
+payment networks and obtains authorization from issuer
+- CA: trusted entity providing public-key certificates to cardholders, payment gateways, merchants

@@ -1,0 +1,66 @@
+2.
+English Auction:
+- seller sets initial reserve price
+- bidder submits publicly visible bids in real time in ascending order
+- subsequent bid must execeed previous by set increment
+- highest bidder wins when no further bids are placed
+- for C2C B2C unique goods like rare collectibles, used electronics, 2nd hard art items, asset liquidations
+
+Dutch Auction:
+- seller starts with high asking price & systematically lowers it at fixed time intervals
+- auction ends when 1st bidder accepts current price
+- for bulk sales, wholeshale agricultural produce, stock IPOs, event ticket sales
+
+Vickery Auction:
+- bidder simultaneously submit hidden bids without seeing competitors offers
+- all bids are unsealed at once, highest bidder wins item but pays price quoted by 2nd highest biddef
+- for B2B procurements, wholesale industrial equipemnts, corporate domain names
+
+Double Auction:
+- buyers continuously submit purchase bids while sellers simultaneously submit asking offers throughout trading session
+- orders execute auto when buy bid matches/exceeds sell offer
+- for B2B commodity, standard raw materials, foreign currency exchange, stock trading
+
+
+
+SET Secure Electronic Transaction: FIG
+- communication security framework developed by Visa, Mastercard to secure credit card payments over open networks using public key infrastructure & digital certificates
+
+Participants: FIG
+- cardholder: authorized user of credit card who initiates purchase
+- merchant: online seller who displays product catalog & accepts e payment
+- issuer: financial institution that issues payment card to cardholder & manages account debt
+- acquirer: merchant financial instiution that processes payment authorization & handles fund transfers
+- payment gateway: intermediary operated by acquirer that decrypts payment requests, connects to banking network & obtains authorization from issuer
+- CA: trusted 3rd party that issues digital certificates to cardholders, merchants & gateways to verify participant identities
+
+Working:
+1. customer account setup
+2. certificate issuance to customer
+3. merchant certificate issuance
+4. placing order
+5. merchant verification
+6. order & payment detail transmission
+7. payment authorization request
+8. payment gateway authorization:
+9. order confirmation
+10. goods & services provision
+11. payment request & settlement
+
+
+
+Online Credit Card Transaction:
+- customer browses e commerce store & adds selected products to virtual shopping cart
+
+- customer enters card credentials at checkout
+- secure SSL/TLS tunnel encrypts channel between browser & merchant server to protect card details from interception
+
+- merchant software forwards encrypted payment request to PG
+
+- PG forwards auth request to issueing bank to verify card validity & check of sufficient funds via card network like Visa
+
+- issueing bank approves/decline transaction & sanes auth code back to merchant via PG
+
+- if approved, mechant confirms order & dispatches products
+- issuing bank credits merchant account at acquiring bank
+- purchase amount appears on customers monthly statement

@@ -1,22 +1,28 @@
-page rank: FORMULA
+1.
+Page Rank: FORMULA
 - algorithmic metric developed by google to evaluate relative importance, authority  and credibility of webpage within web graph
 - more important websites are likely to receive more links from other websites
 - inbound hyperlink acts aws vote of confidence/citation from one page to another
 
-significance in SEO:
-- higher organic SERP placement
-- increased crawl frequency
-- cost effective traffic generation
+Significance in SEO: CTS
+- higher organic SERP placement: page with higher PR receiver greater authority weight in ranking algos
+- increased crawl frequency: spiders prioritize high PR sites
+- cost effective traffic generation: without continuous pay per click ad spending
 
-how to increase PR of website:
-- earning high quality inbound backlinks
-- optimizing internal link architecture
-- publishing unique, shareable content
-- eliminating low quality and spammy backlinks
-- fixing broken links
+Increase PR of website: IUBBQ
+- earning high quality inbound backlinks: secure backlinks from trade portals, supplier directories, industry blogs
+- optimizing internal link architecture: high authority pages like homepage pass to deeper categories
+- publishing unique, shareable content: naturally attract citation & social shares
+- eliminating low quality and spammy backlinks: backlink audit using google search console or ahrefs
+- fixing broken links: redirect 301 for discontinued product links
 
-recommendation system:
-- aggregates recommendation inpuits from people and directs to appropriate results
+
+
+2.
+Recommendation System:
+- aggregates recommendation inpuits from people and directs to appropriate receipients
+- guides user in personalized way to interesting objects in larger space of possible objects
+- eg: Netflix, youtube, tinder, amazon
 
 types:
 1. collaborative: FIG
@@ -25,28 +31,97 @@ types:
 - idea is if some people have made similar decisions in past, there is high probability they will also agree on future selcetions
 - ignores metadata of product
 
+Steps:
+- analyzes user item interaction matrices like rating, cart additionsm purchase history
+- finds peer cluster sof users wil similar past buying patterns
+- displays recommendations in 'customers who bought this item also bought' during cart checkout
+
 2. content based: FIG
 - recommends items based on user's view history
-- matches product's descriptive features against user's preference profile
+- matches product's descriptive features like brand, category against user's preference profile
 
-search engine:
+Steps:
+- product items are catalogued with rich feature tags
+- sytem builds user preference profile based on past purcheses, viewing items
+- displays recommendations in 'similar products' or 'more from this brand' in prouduct detail page
+
+
+
+3.
+Search Engine:
 - software that allows users to locate information across www by entering keywords or queris, retrieving and hierarchically ranking relevant web pages
 
-stages:
-1. crawling:
-- automated software programs called spiders,crawlers systematically browse the web to discover publicly available web content
+Stages: CIR
+1. Crawling:
+- automated software programs called spiders, crawlers systematically browse the web to discover publicly available web content
 - begin with list of popular web wserver URLs and follow outbound hyperlinks embedded within pages
 - as they visist pages, they fetch HTML source code, images, page titles, layout structure abd enmbedded links, continuously searching for new/upodated content
 
-2. indexing:
+2. Indexing:
 - organizes, categorizes, stores gathered data in massive central database index
 - search engine extracts structured attributes from raw HTML text like page titels, meta descriptions, headingsm etc
-- page snot successfully indexed can appear in serach results
+- page snot successfully indexed cant appear in serach results
 
-3. ranking and retrieval:
+3. Ranking & Retrieval:
 - evaluates indexed pages against user's serach query to outpout sorted list on SERP
 - when user submits query, ranking algo evaslutes hundreds of ranking signal to deliver relevant results:
 	- analze query using semantically informed algo like google hummingbird
 	- checks keyword occurences in title and body copy
 	- calculates domain duthority using algo like pagerank
 	- adjust ranking based on user's geo location, lang, device type, search history
+
+
+
+4.
+Imporatnce of Reccomendation System in E commcerce: CPSP
+- automated personilzation: auto suggest relevant items based to user interest & browsing behavior
+- increased sales & conversions: purchasing likelihood
+- overcoming choice overload: navigate vast product catalog iwhtout manual searching
+- improved product discovery: long tail catalog invertory surfacing
+
+Content based Filtering 					Collaborative Filtering
+- recommends items similar to user preffered in past		- items liked by other users with similar tastes
+- primary data is items features, metadata			- user interaction logs like ratings, purchase history
+- requires structured item ferature description			- independent of item metadata
+- limited chance of fidning new items due to over specialization- higher chance
+- handles new items, struggles with new users			- struggles with both new users & items
+- eg: recommending face wash same brand as purchased cream	- eg: customer who bought this also bought that	
+
+
+
+5.
+Importance of SEO: BOCU
+- sustainable organic traffic: unpaid rakings in search results, consistency in long term
+- cost efficiency: long term ROI unlinke search engine adversting
+- brand visibility & trust: high SERP high exposure & credibility
+- enhanced UX: optimization forces site layout, speed, content structure
+
+
+
+6. SEO:
+- improving ranking & visibility of web pages on search engines by optimizing page content, HTML code, site design to earn higher organic traffic
+
+Types:
+1. On Page SEO: TUMCI
+- optimizations performed directly within individual web pages under webmaster's control
+- title tag & metadata description: placing target keywords in <title> <meta>
+- content & heading optimization: integrating target search terms naturally
+- URL structuring & internal linking: creating clean keywork rich URLS, linking interal pages to guide crawlers
+- image optimization: adding descriptive alt attributes, compressing filze size
+- mobile friendliness: responsive layout design, avoid pop up ads
+
+2. Off Page SEO: GLSS
+- activites performed away from websites to raise its rankings, authority with search engines
+- high quality link building: earn authoritative backlinks from external blogs, websites acting as vote of confidence
+- guest blogging & content seeding: writing articles, comments on external blogs for promotion
+- social media engagement: prmoting contrent on sm netowrks
+- social bookmarking & digital PR: submitting site URLs to social bookmarking portals & media outlets
+
+
+
+On Page SEO							Off Page SEO
+- optimizing webpages internally for SE rankings		- strategies outside website to boost visibility
+- content quality, meta tags, mobile friendliness		- backlines, sm enagement, brand mentions
+- improves relevance directly on site				- enhances credibility, authority from external sources
+- fully controlled by website owners, developers		- partially controlled, influenced by external entitites
+- limit for optimization affecting SEO				- no limit to exposure

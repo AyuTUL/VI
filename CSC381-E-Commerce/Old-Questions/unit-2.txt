@@ -1,0 +1,86 @@
+B2C Models: MSCPECT
+1. Market Creator:
+- establishes virtual marketplace where buyers, sellers cant meet, display products, negotiate prices
+- revenue by charging sellers listing fees & transaction % commission
+- ebay
+
+2. Service Provider:
+- offers online serices to individulas like file storae, photo processing, diogital health conseling
+- revenue by subscription frees, freemium upogrades, service charges
+- google drive
+
+3. Community Provider:
+- provides online envi where people can build profeilse, commncitae, share media & interact
+- revenue by targeted ads, sposenored posts, premium memberships
+- facebook
+
+4. Portal:
+- offesr search tools integrated with content, new,s email services
+- revenue by banner ads, merchant referral fees, premium subscriptions
+- yahoo
+
+5. E-Tailer:
+- digital retail stores selling physical products directly to consuemrs
+- revenue by direct roduct sales markgins
+- amazon
+
+6. Content Provider:
+- distributes digital content assests like news artifles, music, streaming video over web
+- revenue by subscription free, pay per view passes, ads
+- Netflix
+
+7. Transaction Broker:
+- proicess online financial transaction for conusmers replacing traditional brokers
+- charge transaction fees, commissions per completed trade
+- paypal
+
+
+
+B2B Models: PPEID
+1. Private Industrial Networks:
+- web based networks owned by single large manufacturing firm that connects internal ERP system directly into network of suppliers, distreibutors, logistics provuders
+- Walmart network
+
+2. E Procurement:
+- digital procurement plafotm operated by large buying corporations to source products from registered vendors
+- Ariba
+
+3. B2B Exchanges:
+- neutral 3rd party digital platofrms that bring tougher multiple business buyers & sellers in single electronic marketplace
+- ChemConnect
+
+4. Industry Consortium:
+- industry owned vertical marketplace established collaboratively by major manufacturing corporations within specific industril sector
+
+5. E Distributor:
+- company that supplies products, services directly to individual business buyers using online electronic catalog
+- Grainger
+
+
+
+Elements of business model: VRMCCMOM
+1. Value Proposition:
+- defines how company's product fulfilsl customer need better than competitors
+- why should customer buy from you
+
+2. Revenue Model:
+- describes how company will generate revenue, rean profits & produce return on invested capital
+- sales, subscription, transaction fee, advertising, affiliate
+
+3. Market Opportunity:
+- company's intened market space & potential financial size
+
+4. Competitive Environemt:
+- other companies operating in same marklet saapce selling similar products/services
+
+5. Competitive Advantage:
+- achieved when firm proiduces superior prouct/ deliver services at lower prices than rivals thourgh asymmetric/complementary sresouces
+
+6. Market Strategy:
+- plan that details how firm intends to enter new market, attract target audience & proimote proiducts
+
+7. Organizational Development:
+- outlines how firm structires its operationals tasks, dividing owkr into functional departments
+
+8. Management Team:
+- leadership group responsible ofr making business model operational, exeuting strategy, driving profitability
