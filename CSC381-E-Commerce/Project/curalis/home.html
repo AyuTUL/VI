@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Curalis — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/home.css"/>
+</head>
+<body>
+
+  <!--nav-->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <img src="assets/img/logo.png" alt="Curalis"/>
+    </div>
+
+    <ul class="nav-links">
+      <li class="nav-item" data-page="home.html" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+          <path d="M9 21V12h6v9"/>
+        </svg>
+        <span>Home</span>
+      </li>
+      <li class="nav-item" data-page="doctors.html" title="Doctors">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <span>Doctors</span>
+      </li>
+      <li class="nav-item" data-page="bookings.html" title="Bookings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <path d="M16 2v4M8 2v4M3 10h18"/>
+          <path d="M12 14v4M10 16h4"/>
+        </svg>
+        <span>Bookings</span>
+      </li>
+      <li class="nav-item" data-page="about.html" title="About">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info-icon lucide-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>About</span>
+      </li>
+    </ul>
+
+    <!-- Profile pic -->
+    <div class="profile-wrap" id="profileWrap">
+      <img src="assets/img/profile.png" alt="Profile" class="profile-pic" id="profilePic"/>
+
+      <!-- Popup menu -->
+      <div class="profile-menu" id="profileMenu">
+        <button class="profile-menu-item" id="btnEditCard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Edit Health Card
+        </button>
+        <button class="profile-menu-item" id="btnLanguages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+          </svg>
+          Languages
+        </button>
+        <button class="profile-menu-item logout" id="btnLogout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- Greetings -->
+    <header class="topbar">
+      <p class="greeting">
+        Good <span id="timeOfDay">morning</span>, <span class="name-highlight">Mary</span>
+        — you have an appointment in 2 hours.
+      </p>
+      <p class="topbar-date" id="topbarDate"></p>
+    </header>
+
+    <div class="grid">
+
+      <!-- Upcoming Appointment -->
+      <section class="card appt-card">
+        <div class="card-header">
+          <h2>Upcoming Appointment</h2>
+          <a href="#" class="see-all">See All &rsaquo;</a>
+        </div>
+        <div class="appt-top">
+          <div class="doctor-avatar">JS</div>
+          <div class="doctor-info">
+            <h3>Dr. Janak Shah</h3>
+            <p>Cardiologist</p>
+          </div>
+          <span class="badge">IN 2 hrs</span>
+        </div>
+        <div class="appt-details">
+          <div><p class="detail-label">Date</p><p class="detail-value">Today</p></div>
+          <div><p class="detail-label">Time</p><p class="detail-value">3:15 PM</p></div>
+          <div><p class="detail-label">Type</p><p class="detail-value">Video</p></div>
+        </div>
+        <div class="appt-actions">
+          <button class="appt-btn outline">Reschedule</button>
+          <button class="appt-btn filled">Join Call</button>
+        </div>
+      </section>
+
+      <!-- Health Card -->
+      <section class="card health-card">
+        <h2>My Health Card</h2>
+        <div class="hc-profile">
+          <img src="assets/img/profile.png" alt="Profile" class="hc-avatar"/>
+          <div>
+            <h3>Marry Morstans</h3>
+            <p>ID: CPM-2039</p>
+          </div>
+        </div>
+        <div class="hc-stats">
+          <div class="hc-stat"><span class="stat-big">AB–</span><span class="stat-label">Blood Type</span></div>
+          <div class="hc-stat"><span class="stat-big">Mar 10</span><span class="stat-label">Last Visit</span></div>
+          <div class="hc-stat"><span class="stat-big">6</span><span class="stat-label">Total Visit</span></div>
+        </div>
+      </section>
+
+      <!-- Specialties -->
+      <section class="card spec-card">
+        <div class="card-header">
+          <h2>Specialties</h2>
+          <a href="#" class="see-all">See All &rsaquo;</a>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-icon">
+              <img src="assets/img/general.png" alt="General"/>
+            </div>
+            <span>General</span>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <img src="assets/img/cardio.png" alt="Cardio"/>
+            </div>
+            <span>Cardio</span>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <img src="assets/img/neuro.png" alt="Neuro"/>
+            </div>
+            <span>Neuro</span>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <img src="assets/img/dental.png" alt="Dental"/>
+            </div>
+            <span>Dental</span>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <img src="assets/img/ortho.png" alt="Ortho"/>
+            </div>
+            <span>Ortho</span>
+          </div>
+          <div class="spec-item">
+            <div class="spec-icon">
+              <img src="assets/img/pedia.png" alt="Pediatric"/>
+            </div>
+            <span>Pediatric</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Health Tips -->
+      <section class="card tips-card">
+        <h2>Health Tips</h2>
+        <div class="tips-carousel">
+          <button class="tips-arrow left" id="tipPrev">&#8249;</button>
+          <div class="tip-content" id="tipContent">
+            <p class="tip-title" id="tipTitle"></p>
+            <p class="tip-body"  id="tipBody"></p>
+          </div>
+          <button class="tips-arrow right" id="tipNext">&#8250;</button>
+        </div>
+        <div class="tip-dots" id="tipDots"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!--Edit Health Card-->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="assets/img/profile.png" alt="Profile" class="modal-avatar"/>
+        <div>
+          <h3>Marry Morstans</h3>
+          <p>ID: CPM-2039</p>
+        </div>
+        <button class="modal-edit-btn" id="modalEditBtn">Edit</button>
+      </div>
+
+      <div class="modal-section">
+        <h4>PERSONAL INFORMATION</h4>
+        <div class="modal-row"><span>Date of birth</span><span>14 August 1999</span></div>
+        <div class="modal-row"><span>Height</span><span>165 cm</span></div>
+        <div class="modal-row"><span>Blood Group</span><span>AB–</span></div>
+        <div class="modal-row"><span>Emergency No</span><span>9812389231</span></div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Allergies</h4>
+        <div class="allergy-tags">
+          <span class="allergy-tag">Peanuts</span>
+          <span class="allergy-tag">Pollen</span>
+          <span class="allergy-tag">Dust</span>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Current Medications</h4>
+        <div class="med-item">
+          <p class="med-name">Atorvastatin</p>
+          <p class="med-detail">10mg · Once daily · Evening</p>
+          <p class="med-detail">Since Jan 2025 · Dr. Rashid</p>
+        </div>
+      </div>
+
+      <button class="modal-close" id="modalClose">&#10005;</button>
+    </div>
+  </div>
+
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
