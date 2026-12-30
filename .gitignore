@@ -37,3 +37,8 @@
 .vs/
 bin/
 obj/
+
+.agents/
+.claude/
+.codex/
+AGENTS
