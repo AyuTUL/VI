@@ -16,7 +16,7 @@ if errorlevel 1 goto error
 X:\Lex\bin\flex.exe "%NAME%.l" <NUL
 if errorlevel 1 goto error
 
-"%GCC%" -std=c99 -D_POSIX_C_SOURCE=200809L "%NAME%.tab.c" lex.yy.c symbol_table.c -o "%NAME%.exe" <NUL
+"%GCC%" -std=c99 -D_POSIX_C_SOURCE=200809L "%NAME%.tab.c" lex.yy.c symbol-table.c -o "%NAME%.exe" <NUL
 if errorlevel 1 goto error
 
 echo Compilation successful: %NAME%.exe

@@ -21,6 +21,7 @@ count
 enum { TEXT = 256, NUMBER, INVALID };
 static long number;
 static char text[128];
+int yylex(void);
 
 typedef struct Symbol {
     char name[64], type[32], scope[32];
@@ -89,7 +90,6 @@ static void release_table(void) {
         }
 }
 
-int yylex(void);
 %}
 %%
 [+-]?[0-9]+ {

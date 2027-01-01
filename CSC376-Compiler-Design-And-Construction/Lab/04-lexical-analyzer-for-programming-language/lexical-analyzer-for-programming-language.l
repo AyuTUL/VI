@@ -11,14 +11,6 @@ int main() {
 }
 */
 
-int main() {
-    int a = -7;
-    float b = 3.14;
-    char c = 'y';
-    return 0;
-}
-*/
-
 %option noyywrap
 %{
 #include <stdio.h>
@@ -64,7 +56,7 @@ LETTER      [a-zA-Z_]
 [+\-*/=]                { printf("OPERATOR     : %s\n", yytext); }
 
 [;,]                    { printf("PUNCTUATION  : %s\n", yytext); }
-[(){}]                  { printf("BRACKET      : %s\n", yytext); }
+[(){}\[\]]              { printf("BRACKET      : %s\n", yytext); }
 
 [ \t\n]+                { /* ignore whitespace */ }
 .                        { printf("UNKNOWN TOKEN: %s\n", yytext); }

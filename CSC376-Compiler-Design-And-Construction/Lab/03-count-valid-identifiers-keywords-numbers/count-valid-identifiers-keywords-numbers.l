@@ -7,21 +7,8 @@ int main() {
 }
 */
 
-int main() {
-    int a = 5;
-    float b = 3.14;
-    char c = 'x';
-    return 0;
-}
-*/
-
 %option noyywrap
-%{int main() {
-    int a = 5;
-    float b = 3.14;
-    char c = 'x';
-    return 0;
-}
+%{
 #include <stdio.h>
 #include <string.h>
 

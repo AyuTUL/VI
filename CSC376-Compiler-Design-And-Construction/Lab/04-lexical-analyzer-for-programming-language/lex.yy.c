@@ -306,7 +306,7 @@ static yyconst int yy_ec[256] =
        14,   15,    1,    1,   16,   16,   16,   16,   16,   16,
        16,   16,   16,   16,   16,   16,   16,   16,   16,   16,
        16,   16,   16,   16,   16,   16,   16,   16,   16,   16,
-        1,   17,    1,    1,   16,    1,   16,   16,   16,   16,
+        6,   17,    6,    1,   16,    1,   16,   16,   16,   16,
 
        16,   16,   16,   16,   16,   16,   16,   16,   16,   16,
        16,   16,   16,   16,   16,   16,   16,   16,   16,   16,
@@ -391,10 +391,14 @@ int main() {
     int a = -7;
     float b = 3.14;
     char c = 'y';
-    return 0;
+    char message[] = "hello";
+    if (a < 0) {
+        return 1;
+    }
+    // result
 }
 */
-#line 12 "lexical-analyzer-for-programming-language.l"
+#line 16 "lexical-analyzer-for-programming-language.l"
 #include <stdio.h>
 #include <string.h>
 
@@ -411,7 +415,7 @@ int isKeyword(char *word) {
     }
     return 0;
 }
-#line 415 "lex.yy.c"
+#line 419 "lex.yy.c"
 
 /* Macros after this point can all be overridden by user definitions in
  * section 1.
@@ -562,10 +566,10 @@ YY_DECL
 	register char *yy_cp, *yy_bp;
 	register int yy_act;
 
-#line 33 "lexical-analyzer-for-programming-language.l"
+#line 37 "lexical-analyzer-for-programming-language.l"
 
 
-#line 569 "lex.yy.c"
+#line 573 "lex.yy.c"
 
 	if ( yy_init )
 		{
@@ -650,22 +654,22 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 35 "lexical-analyzer-for-programming-language.l"
+#line 39 "lexical-analyzer-for-programming-language.l"
 { /* single-line comment: ignore */ }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 36 "lexical-analyzer-for-programming-language.l"
+#line 40 "lexical-analyzer-for-programming-language.l"
 { /* multi-line comment: ignore */ }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 38 "lexical-analyzer-for-programming-language.l"
+#line 42 "lexical-analyzer-for-programming-language.l"
 { printf("STRING       : %s\n", yytext); }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 40 "lexical-analyzer-for-programming-language.l"
+#line 44 "lexical-analyzer-for-programming-language.l"
 {
                             if (isKeyword(yytext))
                                 printf("KEYWORD      : %s\n", yytext);
@@ -675,55 +679,55 @@ YY_RULE_SETUP
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 47 "lexical-analyzer-for-programming-language.l"
+#line 51 "lexical-analyzer-for-programming-language.l"
 { printf("FLOAT NUMBER : %s\n", yytext); }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 48 "lexical-analyzer-for-programming-language.l"
+#line 52 "lexical-analyzer-for-programming-language.l"
 { printf("INTEGER      : %s\n", yytext); }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 50 "lexical-analyzer-for-programming-language.l"
+#line 54 "lexical-analyzer-for-programming-language.l"
 { printf("REL-OPERATOR : %s\n", yytext); }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 51 "lexical-analyzer-for-programming-language.l"
+#line 55 "lexical-analyzer-for-programming-language.l"
 { printf("REL-OPERATOR : %s\n", yytext); }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 52 "lexical-analyzer-for-programming-language.l"
+#line 56 "lexical-analyzer-for-programming-language.l"
 { printf("OPERATOR     : %s\n", yytext); }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 54 "lexical-analyzer-for-programming-language.l"
+#line 58 "lexical-analyzer-for-programming-language.l"
 { printf("PUNCTUATION  : %s\n", yytext); }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 55 "lexical-analyzer-for-programming-language.l"
+#line 59 "lexical-analyzer-for-programming-language.l"
 { printf("BRACKET      : %s\n", yytext); }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 57 "lexical-analyzer-for-programming-language.l"
+#line 61 "lexical-analyzer-for-programming-language.l"
 { /* ignore whitespace */ }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 58 "lexical-analyzer-for-programming-language.l"
+#line 62 "lexical-analyzer-for-programming-language.l"
 { printf("UNKNOWN TOKEN: %s\n", yytext); }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 60 "lexical-analyzer-for-programming-language.l"
+#line 64 "lexical-analyzer-for-programming-language.l"
 ECHO;
 	YY_BREAK
-#line 727 "lex.yy.c"
+#line 731 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1609,7 +1613,7 @@ int main()
 	return 0;
 	}
 #endif
-#line 60 "lexical-analyzer-for-programming-language.l"
+#line 64 "lexical-analyzer-for-programming-language.l"
 
 
 int main() {

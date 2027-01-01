@@ -1,10 +1,19 @@
 @echo off
 setlocal
-set "GCC=D:\Ayu\CSIT\MSYS2\mingw64\bin\gcc.exe"
-set "NAME=symbol-table"
-cd /d "%~dp0"
+set "STATUS=0"
 
-"%GCC%" -std=c99 "%NAME%.c" -o "%NAME%.exe"
+set "BISON_DIR=D:\Ayu\CSIT\Flex Windows\Bison"
+set "GCC=D:\Ayu\CSIT\MSYS2\mingw64\bin\gcc.exe"
+
+set "NAME=symbol-table"
+
+cd /d "%~dp0"
+subst X: "%BISON_DIR%\.." >nul
+
+X:\Lex\bin\flex.exe "%NAME%.l"
+if errorlevel 1 goto error
+
+"%GCC%" -std=c99 lex.yy.c -o "%NAME%.exe"
 if errorlevel 1 goto error
 
 echo Compilation successful: %NAME%.exe
@@ -12,8 +21,9 @@ goto end
 
 :error
 echo Compilation failed.
-pause
-exit /b 1
+set "STATUS=1"
 
 :end
+subst X: /d >nul
 pause
+exit /b %STATUS%
